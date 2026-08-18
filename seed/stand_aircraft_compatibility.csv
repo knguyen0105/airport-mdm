@@ -1,0 +1,39 @@
+aircraft_stand,aircraft_type,is_permitted,condition,condition_note
+VVNB|APRON_T1|19,A388,false,NONE,The aerodrome is certificated to Annex 14 code E; no code F aircraft is accepted on a scheduled basis.
+VVNB|APRON_T1|20,A388,false,NONE,The aerodrome is certificated to Annex 14 code E; no code F aircraft is accepted on a scheduled basis.
+VVNB|APRON_T2|25,A388,false,NONE,Code E stand; wingtip clearance is below the Annex 14 code F minimum.
+VVNB|APRON_T2|26,A388,false,NONE,Code E stand; wingtip clearance is below the Annex 14 code F minimum.
+VVNB|APRON_T2|27,A388,false,NONE,Code E stand; wingtip clearance is below the Annex 14 code F minimum.
+VVNB|APRON_T2|28,A388,false,NONE,Code E stand; wingtip clearance is below the Annex 14 code F minimum.
+VVNB|APRON_T2|31,A388,false,NONE,Code E stand; wingtip clearance is below the Annex 14 code F minimum.
+VVNB|APRON_T2|32,A388,false,NONE,Code E stand; wingtip clearance is below the Annex 14 code F minimum.
+VVNB|APRON_T2|27,B748,false,NONE,Code F aircraft are not accepted; the parallel taxiway system is code E.
+VVNB|APRON_T2|28,B748,false,NONE,Code F aircraft are not accepted; the parallel taxiway system is code E.
+VVNB|APRON_T2|31,B748,false,NONE,Code F aircraft are not accepted; the parallel taxiway system is code E.
+VVNB|APRON_T2|32,B748,false,NONE,Code F aircraft are not accepted; the parallel taxiway system is code E.
+VVNB|APRON_T2|32,B77W,true,TOWED_EXIT_ONLY,"Jet blast on power-out would exceed limits at the Concourse D service road, so departure is by tow to taxiway S."
+VVNB|APRON_T2|32,A35K,true,TOWED_EXIT_ONLY,Departure by tow to taxiway S.
+VVNB|APRON_T2|32L,A21N,true,MARSHALLER_REQUIRED,"MARS sub-stand: the centreline lead-in is shared with stand 32, so a marshaller supervises entry."
+VVNB|APRON_T2|32L,B738,true,MARSHALLER_REQUIRED,MARS sub-stand entry supervised.
+VVNB|APRON_T2|32L,A333,false,NONE,Wingspan exceeds the MARS sub-stand box.
+VVNB|APRON_T2|32R,A21N,true,MARSHALLER_REQUIRED,"MARS sub-stand: the centreline lead-in is shared with stand 32, so a marshaller supervises entry."
+VVNB|APRON_T2|32R,B738,true,MARSHALLER_REQUIRED,MARS sub-stand entry supervised.
+VVNB|APRON_T2|32R,A333,false,NONE,Wingspan exceeds the MARS sub-stand box.
+VVNB|APRON_T2|21,A333,false,NONE,Code C stand; wingspan exceeds the stand box.
+VVNB|APRON_T2|29,A333,false,NONE,Code C stand; wingspan exceeds the stand box.
+VVNB|APRON_T1|11,AT76,true,NO_BOARDING_BRIDGE,Turboprop door sill height is below the bridge envelope; stairs and a walkway are used.
+VVNB|APRON_T1|12,AT76,true,NO_BOARDING_BRIDGE,Turboprop boarding by stairs.
+VVNB|APRON_R|41,A388,false,NONE,Remote apron pavement is rated to code E only.
+VVNB|APRON_R|42,A388,false,NONE,Remote apron pavement is rated to code E only.
+VVNB|APRON_R|45,A333,false,NONE,Code C remote position; wingspan exceeds the stand box.
+VVNB|APRON_R|46,A333,false,NONE,Code C remote position; wingspan exceeds the stand box.
+VVNB|APRON_C|C51,B77L,true,NONE,Nose-in freighter position with main-deck loading clearance on the port side.
+VVNB|APRON_C|C51,B744,true,NONE,Nose loading requires the adjacent service road to be closed during the load.
+VVNB|APRON_C|C51,A388,false,NONE,Cargo apron is rated to code E only.
+VVNB|APRON_C|C52,B77L,true,NONE,Nose-in freighter position with main-deck loading clearance on the port side.
+VVNB|APRON_C|C52,A388,false,NONE,Cargo apron is rated to code E only.
+VVNB|APRON_C|C53,A388,false,NONE,Cargo apron is rated to code E only.
+VVNB|APRON_C|C54,B77L,false,NONE,Code C freighter position; wingspan exceeds the stand box.
+VVNB|APRON_M|M61,B77W,true,TOWED_ENTRY_ONLY,"Maintenance apron access is via taxiway W1, which is code C, so the aircraft must be towed in and out."
+VVNB|APRON_M|M61,A359,true,TOWED_ENTRY_ONLY,Towed entry and exit via taxiway W1.
+VVNB|APRON_M|M62,A321,true,TOWED_ENTRY_ONLY,Towed entry and exit via taxiway W1.

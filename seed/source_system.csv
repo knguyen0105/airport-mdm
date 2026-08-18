@@ -1,0 +1,15 @@
+system_code,name,role,trust_rank,owner_organization,is_active
+AIP,Vietnam Aeronautical Information Publication,CONTRIBUTOR,1,VATM,true
+AODB,Airport Operational Database,BIDIRECTIONAL,2,NIA_BRANCH,true
+GIS,Airport Geographic Information System,CONTRIBUTOR,2,ACV,true
+CMMS,Computerised Maintenance Management System,BIDIRECTIONAL,4,NIA_BRANCH,true
+SSIM,Airline Schedule Feed in IATA SSIM Format,CONTRIBUTOR,3,,true
+SLOT,CAAV Slot Coordination System,CONTRIBUTOR,2,CAAV,true
+BHS,Baggage Handling System,CONSUMER,5,NIA_BRANCH,true
+FIDS,Flight Information Display System,CONSUMER,9,NIA_BRANCH,true
+CUPPS,Common Use Passenger Processing System,CONSUMER,9,NIA_BRANCH,true
+BILLING,Aeronautical Billing and Revenue System,CONSUMER,6,ACV,true
+ERP,Enterprise Resource Planning and Finance,BIDIRECTIONAL,3,ACV,true
+PARKING,Car Park Management System,BIDIRECTIONAL,5,NASCO,true
+AMS,Airport Resource and Stand Allocation System,CONSUMER,7,NIA_BRANCH,true
+APIS,Advance Passenger Information System,CONSUMER,8,IMMIGRATION_VN,true

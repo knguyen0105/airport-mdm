@@ -1,0 +1,2 @@
+icao_code,iata_code,name,country,time_zone,arp_latitude,arp_longitude,elevation_m,magnetic_variation_deg,reference_temperature_c,aerodrome_reference_code,slot_coordination_level,operator_organization,certificate_reference,certificate_expiry_date,aip_effective_date
+VVNB,HAN,Noi Bai International Airport,VN,Asia/Ho_Chi_Minh,21.2212,105.8072,12.0,-0.6,32.9,4E,3,ACV,VN-AD-CERT-2024-002,2029-12-31,2026-05-14

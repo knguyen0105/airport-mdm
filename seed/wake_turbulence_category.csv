@@ -1,0 +1,5 @@
+code,name,description
+L,Light,Maximum certificated take-off mass of 7000 kg or less.
+M,Medium,Maximum certificated take-off mass greater than 7000 kg and less than 136000 kg.
+H,Heavy,"Maximum certificated take-off mass of 136000 kg or more, other than aircraft in the Super category."
+J,Super,"Aircraft specifically designated by ICAO as Super, currently the Airbus A380-800, requiring the greatest following separation."

@@ -1,0 +1,11 @@
+aerodrome,code,name,park_type,space_count,accessible_space_count,ev_charging_space_count,walking_time_to_terminal_minutes,is_operational
+VVNB,P1,Short Stay P1 Terminal 1,SHORT_STAY,700,20,20,3,true
+VVNB,P2,Multi Storey Car Park Terminal 1,LONG_STAY,1200,30,60,4,true
+VVNB,P3,Short Stay P3 Terminal 2,SHORT_STAY,600,16,24,3,true
+VVNB,P4,Long Stay P4,LONG_STAY,1400,30,40,0,true
+VVNB,P5,Staff Car Park P5,STAFF,900,20,20,0,true
+VVNB,P6,Rental and Ride Hailing Park P6,RENTAL,400,10,20,5,true
+VVNB,KR,Kiss and Ride,DROP_OFF,100,4,0,2,true
+VVNB,CO,Coach and Shuttle Bus Park,COACH,80,2,8,3,true
+VVNB,MB,Motorbike Park,MOTORCYCLE,2000,,0,4,true
+VVNB,VIP,VIP Terminal Car Park,PREMIUM,60,4,10,1,true

@@ -1,0 +1,40 @@
+organization_code,legal_name,trading_name,organization_roles,airline,country_of_registration,legal_entity_identifier,tax_identifier,billing_currency,primary_contact_email,primary_contact_phone,is_active
+ACV,Airports Corporation of Vietnam Joint Stock Company,ACV,AIRPORT_OPERATOR,,VN,5493001EXAMPLEACV001,0311638000,VND,operations@acv.example,+84 24 3886 5000,true
+NIA_BRANCH,Noi Bai International Airport Branch of Airports Corporation of Vietnam,Noi Bai International Airport,AIRPORT_OPERATOR,,VN,,0311638001,VND,aoc@noibaiairport.example,+84 24 3886 5100,true
+VIETNAM_AIRLINES,Vietnam Airlines Joint Stock Company,Vietnam Airlines,AIRLINE,HVN,VN,5493001EXAMPLEHVN002,0100107000,VND,station.han@vietnamairlines.example,+84 24 3832 0201,true
+VIETJET,VietJet Aviation Joint Stock Company,VietJet Air,AIRLINE,VJC,VN,5493001EXAMPLEVJC003,0102325000,VND,station.han@vietjetair.example,+84 24 3971 0202,true
+BAMBOO,Bamboo Airways Aviation Joint Stock Company,Bamboo Airways,AIRLINE,BAV,VN,,0108196000,VND,station.han@bambooairways.example,+84 24 3777 0203,true
+PACIFIC_AIRLINES,Pacific Airlines Joint Stock Aviation Company,Pacific Airlines,AIRLINE,PIC,VN,,0300437000,VND,station.han@pacificairlines.example,+84 24 3955 0204,true
+VIETRAVEL_AIR,Vietravel Airlines Joint Stock Company,Vietravel Airlines,AIRLINE,VAV,VN,,0316212000,VND,station.han@vietravelairlines.example,+84 24 3936 0205,true
+VASCO,Vietnam Air Services Company,VASCO,AIRLINE,VFC,VN,,0100108000,VND,station.han@vasco.example,+84 24 3872 0206,true
+KOREAN_AIR,Korean Air Lines Co Ltd,Korean Air,AIRLINE,KAL,KR,5493001EXAMPLEKAL004,KR1048111000,USD,station.han@koreanair.example,+82 2 555 0207,true
+ASIANA,Asiana Airlines Inc,Asiana Airlines,AIRLINE,AAR,KR,,KR1048112000,USD,station.han@asiana.example,+82 2 555 0208,true
+ANA_JP,All Nippon Airways Co Ltd,ANA,AIRLINE,ANA,JP,5493001EXAMPLEANA005,JP7010001000,USD,station.han@ana.example,+81 3 555 0209,true
+JAL_JP,Japan Airlines Co Ltd,Japan Airlines,AIRLINE,JAL,JP,5493001EXAMPLEJAL006,JP7010002000,USD,station.han@jal.example,+81 3 555 0210,true
+CHINA_AIRLINES,China Airlines Ltd,China Airlines,AIRLINE,CAL,TW,,TW11111000,USD,station.han@china-airlines.example,+886 2 555 0211,true
+EVA_AIR,EVA Airways Corporation,EVA Air,AIRLINE,EVA,TW,,TW22222000,USD,station.han@evaair.example,+886 2 555 0212,true
+CATHAY,Cathay Pacific Airways Limited,Cathay Pacific,AIRLINE,CPA,HK,5493001EXAMPLECPA007,HK00001000,USD,station.han@cathaypacific.example,+852 555 0213,true
+CHINA_SOUTHERN,China Southern Airlines Company Limited,China Southern,AIRLINE,CSN,CN,5493001EXAMPLECSN008,CN91440100000,USD,station.han@csair.example,+86 20 555 0214,true
+THAI_AIRWAYS,Thai Airways International Public Company Limited,Thai Airways,AIRLINE,THA,TH,,TH0107537000,USD,station.han@thaiairways.example,+66 2 555 0215,true
+SINGAPORE_AIR,Singapore Airlines Limited,Singapore Airlines,AIRLINE,SIA,SG,5493001EXAMPLESIA009,SG197200078,USD,station.han@singaporeair.example,+65 555 0216,true
+QATAR_AIRWAYS,Qatar Airways Group QCSC,Qatar Airways,AIRLINE,QTR,QA,,QA100234000,USD,station.han@qatarairways.example,+974 555 0217,true
+EMIRATES,Emirates Airline,Emirates,AIRLINE,UAE,AE,,AE100234000,USD,station.han@emirates.example,+971 4 555 0218,true
+TURKISH,Turk Hava Yollari Anonim Ortakligi,Turkish Airlines,AIRLINE,THY,TR,,TR4540034000,USD,station.han@turkishairlines.example,+90 212 555 0219,true
+ATLAS_AIR,Atlas Air Inc,Atlas Air,AIRLINE,GTI,US,5493001EXAMPLEGTI010,US133628000,USD,station.han@atlasair.example,+1 914 555 0220,true
+NIAGS,Noi Bai International Airport Ground Services Company Limited,NIAGS,GROUND_HANDLER,,VN,,0100108300,VND,duty.han@niags.example,+84 24 3886 5301,true
+VIAGS_NOIBAI,Vietnam Airport Ground Services Company Limited Noi Bai Branch,VIAGS Noi Bai,GROUND_HANDLER,,VN,,0106728000,VND,duty.han@viags.example,+84 24 3827 5302,true
+HGS,Hanoi Ground Services Joint Stock Company,Hanoi Ground Services,GROUND_HANDLER,,VN,,0107315000,VND,duty.han@hgs.example,+84 24 3886 5303,true
+SKYPEC,Vietnam Air Petrol Company Limited,SKYPEC,FUEL_SUPPLIER,,VN,,0100108100,VND,fuel.han@skypec.example,+84 24 3827 5304,true
+PETROLIMEX_AVI,Petrolimex Aviation Fuel Joint Stock Company,Petrolimex Aviation,FUEL_SUPPLIER,,VN,,0102538000,VND,fuel.han@plxaviation.example,+84 24 3843 5305,true
+NCS,Noi Bai Catering Services Joint Stock Company,NCS,CATERING,,VN,,0100108200,VND,catering.han@ncs.example,+84 24 3886 5306,true
+NCTS,Noi Bai Cargo Terminal Services Joint Stock Company,NCTS,CARGO_AGENT,,VN,,0101196000,VND,cargo.han@ncts.example,+84 24 3886 5307,true
+ALSC,Airports Logistics Services Company Limited,ALS,"CARGO_AGENT,GROUND_HANDLER",,VN,,0102864000,VND,cargo.han@als.example,+84 24 3886 5308,true
+VAECO,Vietnam Airlines Engineering Company Limited,VAECO,MAINTENANCE,,VN,,0104166000,VND,line.han@vaeco.example,+84 24 3827 5309,true
+AVSEC_NIA,Noi Bai Aviation Security Centre,Noi Bai AVSEC,SECURITY,,VN,,0311638002,VND,avsec.han@noibaiairport.example,+84 24 3886 5310,true
+VATM,Vietnam Air Traffic Management Corporation,VATM,ANSP,,VN,,0100109000,VND,tower.han@vatm.example,+84 24 3827 5401,true
+CAAV,Civil Aviation Authority of Vietnam,CAAV,AUTHORITY,,VN,,,VND,aerodromes@caav.example,+84 24 3872 5402,true
+IMMIGRATION_VN,Vietnam Immigration Department Ministry of Public Security,Vietnam Immigration,AUTHORITY,,VN,,,VND,border.han@immigration.example,+84 24 3825 5403,true
+CUSTOMS_HANOI,Hanoi Customs Department Noi Bai Branch,Noi Bai Customs,AUTHORITY,,VN,,,VND,customs.han@customs.example,+84 24 3886 5404,true
+QUARANTINE_VN,Hanoi International Health Quarantine Centre,Health Quarantine Noi Bai,AUTHORITY,,VN,,,VND,quarantine.han@moh.example,+84 24 3886 5405,true
+NASCO,Noi Bai Airport Services Joint Stock Company,NASCO,CONCESSIONAIRE,,VN,,0100108400,VND,retail.han@nasco.example,+84 24 3886 5501,true
+SASCO_HAN,Southern Airports Services Joint Stock Company Noi Bai Branch,SASCO,CONCESSIONAIRE,,VN,,0300741000,VND,retail2.han@sasco.example,+84 24 3886 5502,true

@@ -1,0 +1,12 @@
+code,name,is_terminal_status
+CHECKED_IN,Bag accepted at check-in or bag drop,false
+SCREENED,Bag cleared by hold baggage screening,false
+SORTED,Bag routed to its make-up position,false
+LOADED,Bag loaded into the aircraft hold or a unit load device,false
+OFFLOADED,Bag removed from the aircraft before departure,false
+IN_TRANSFER,Bag in transfer between two flights at this aerodrome,false
+UNLOADED,Bag unloaded from an arriving aircraft,false
+DELIVERED,Bag presented on the reclaim unit,true
+RECLAIMED,Bag collected by the passenger,true
+MISHANDLED,Bag separated from its passenger and under tracing,false
+NOT_SEEN,Bag expected but not observed at an interrogation point,false

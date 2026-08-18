@@ -1,0 +1,4 @@
+code,name,description
+1,Non-Coordinated Airport,"Capacity is adequate to meet demand at all times. Airlines may operate without an allocated slot."
+2,Schedules Facilitated Airport,"Demand approaches capacity at some periods. A schedules facilitator resolves congestion by voluntary cooperation, and airlines request rather than hold schedule times."
+3,Coordinated Airport,"Demand significantly exceeds capacity. An independent slot coordinator allocates slots, and no airline may operate without one."

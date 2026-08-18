@@ -1,0 +1,348 @@
+{
+  "subject_area": "GLOBAL_REFERENCE",
+  "entities": [
+    {
+      "name": "country",
+      "label": "Country",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "ISO-3166-1",
+      "definition": "A geopolitical entity listed in ISO 3166-1. Used wherever a nationality, a jurisdiction, an address or a route endpoint must be identified unambiguously.",
+      "natural_key": ["iso_alpha_2"],
+      "attributes": [
+        { "name": "iso_alpha_2", "label": "ISO Alpha-2 Code", "datatype": "string", "length": 2, "required": true, "pattern": "^[A-Z]{2}$", "standard": "ISO-3166-1", "definition": "Two-letter country code assigned by ISO 3166-1 alpha-2. The primary key by which countries are exchanged with airline and border systems." },
+        { "name": "iso_alpha_3", "label": "ISO Alpha-3 Code", "datatype": "string", "length": 3, "required": true, "pattern": "^[A-Z]{3}$", "standard": "ISO-3166-1", "definition": "Three-letter country code assigned by ISO 3166-1 alpha-3, used in travel documents per ICAO Doc 9303." },
+        { "name": "iso_numeric", "label": "ISO Numeric Code", "datatype": "string", "length": 3, "required": false, "pattern": "^[0-9]{3}$", "standard": "ISO-3166-1", "definition": "Three-digit numeric country code assigned by ISO 3166-1, script independent." },
+        { "name": "short_name", "label": "Country Short Name", "datatype": "string", "length": 100, "required": true, "definition": "Common English short name of the country as published by ISO." },
+        { "name": "official_name", "label": "Country Official Name", "datatype": "string", "length": 200, "required": false, "definition": "Full official English name of the country." },
+        { "name": "default_currency", "label": "Default Currency", "datatype": "code", "code_list": "currency", "required": false, "definition": "Currency ordinarily used for transactions in the country. Advisory only; a contract may specify a different settlement currency." },
+        { "name": "is_visa_exempt", "label": "Visa Exemption Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when ordinary passport holders of this country are exempt from an entry visa for a short stay in the State of the aerodrome. Drives the document check the border control post must perform and the advance passenger information the carrier must supply." }
+      ],
+      "quality_rules": [
+        { "id": "CTY-001", "severity": "ERROR", "expression": "iso_alpha_2 == iso_alpha_2.upper()", "definition": "ISO alpha-2 codes are exchanged in upper case." },
+        { "id": "CTY-002", "severity": "WARNING", "expression": "default_currency is not None", "definition": "A default currency should be present to support commercial pricing." }
+      ]
+    },
+
+    {
+      "name": "currency",
+      "label": "Currency",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "ISO-4217",
+      "definition": "A monetary unit listed in ISO 4217. Every monetary amount held anywhere in the airport estate must reference one.",
+      "natural_key": ["iso_code"],
+      "attributes": [
+        { "name": "iso_code", "label": "ISO Currency Code", "datatype": "string", "length": 3, "required": true, "pattern": "^[A-Z]{3}$", "standard": "ISO-4217", "definition": "Three-letter alphabetic currency code assigned by ISO 4217." },
+        { "name": "numeric_code", "label": "ISO Numeric Currency Code", "datatype": "string", "length": 3, "required": false, "pattern": "^[0-9]{3}$", "standard": "ISO-4217", "definition": "Three-digit numeric currency code assigned by ISO 4217." },
+        { "name": "name", "label": "Currency Name", "datatype": "string", "length": 100, "required": true, "definition": "English name of the currency." },
+        { "name": "minor_unit", "label": "Minor Unit Digits", "datatype": "integer", "required": true, "min": 0, "max": 4, "standard": "ISO-4217", "definition": "Number of decimal digits in the currency's minor unit. Determines rounding of every stored amount." }
+      ],
+      "quality_rules": [
+        { "id": "CUR-001", "severity": "ERROR", "expression": "0 <= minor_unit <= 4", "definition": "ISO 4217 minor units range from zero to four digits." }
+      ]
+    },
+
+    {
+      "name": "language",
+      "label": "Language",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "ISO-639-1",
+      "definition": "A human language identified per ISO 639-1, used to tag passenger-facing content, announcements and signage.",
+      "natural_key": ["iso_code"],
+      "attributes": [
+        { "name": "iso_code", "label": "ISO Language Code", "datatype": "string", "length": 2, "required": true, "pattern": "^[a-z]{2}$", "standard": "ISO-639-1", "definition": "Two-letter lower-case language code assigned by ISO 639-1." },
+        { "name": "name", "label": "Language Name", "datatype": "string", "length": 100, "required": true, "definition": "English name of the language." },
+        { "name": "native_name", "label": "Native Language Name", "datatype": "string", "length": 100, "required": false, "definition": "Name of the language written in that language, used for language pickers on passenger channels." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "unit_of_measure",
+      "label": "Unit of Measure",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "UNECE-REC20",
+      "definition": "A unit in which a physical quantity is expressed, identified by its UN/CEFACT Recommendation 20 common code. Mandating this list prevents the metre/foot and kilogram/pound ambiguities that are a recurring source of operational error.",
+      "natural_key": ["common_code"],
+      "attributes": [
+        { "name": "common_code", "label": "UN/CEFACT Common Code", "datatype": "string", "length": 3, "required": true, "standard": "UNECE-REC20", "definition": "Code assigned in UN/CEFACT Recommendation 20, for example MTR for metre and FOT for foot." },
+        { "name": "symbol", "label": "Unit Symbol", "datatype": "string", "length": 10, "required": true, "definition": "Conventional printed symbol for the unit, for example m or ft." },
+        { "name": "name", "label": "Unit Name", "datatype": "string", "length": 60, "required": true, "definition": "English name of the unit." },
+        { "name": "quantity_kind", "label": "Quantity Kind", "datatype": "code", "required": true, "allowed": ["LENGTH", "MASS", "AREA", "VOLUME", "TIME", "SPEED", "ANGLE", "COUNT", "PRESSURE", "TEMPERATURE"], "definition": "Kind of physical quantity the unit measures. Two values may only be compared or summed when their quantity kinds match." },
+        { "name": "si_factor", "label": "Factor to SI Base Unit", "datatype": "decimal", "required": false, "definition": "Multiplier converting a value in this unit to the SI base unit of its quantity kind. Enables automatic normalisation on publication." }
+      ],
+      "quality_rules": [
+        { "id": "UOM-001", "severity": "ERROR", "expression": "si_factor is None or si_factor > 0", "definition": "A conversion factor must be strictly positive." }
+      ]
+    },
+
+    {
+      "name": "time_zone",
+      "label": "Time Zone",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "IANA-TZ",
+      "definition": "A named region sharing a rule set for offset from UTC, taken from the IANA Time Zone Database. Schedules are stored in UTC and rendered to local time through this entity, so daylight saving transitions never have to be encoded by hand.",
+      "natural_key": ["tz_name"],
+      "attributes": [
+        { "name": "tz_name", "label": "IANA Time Zone Name", "datatype": "string", "length": 64, "required": true, "pattern": "^[A-Za-z_]+/[A-Za-z_+\\-0-9/]+$", "standard": "IANA-TZ", "definition": "Canonical IANA identifier in Area/Location form, for example Europe/Amsterdam." },
+        { "name": "utc_offset_standard_minutes", "label": "Standard UTC Offset", "datatype": "integer", "required": true, "min": -720, "max": 840, "definition": "Offset from UTC in minutes when standard time is in force." },
+        { "name": "observes_dst", "label": "Observes Daylight Saving", "datatype": "boolean", "required": true, "default": false, "definition": "True when the zone shifts its offset seasonally." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "airport",
+      "label": "Airport",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "ICAO-DOC-7910",
+      "definition": "Any aerodrome worldwide that may appear as an origin, destination or alternate on a flight handled at this airport. Distinct from the Aerodrome entity, which describes this airport's own estate in full detail.",
+      "natural_key": ["icao_code"],
+      "attributes": [
+        { "name": "icao_code", "label": "ICAO Location Indicator", "datatype": "string", "length": 4, "required": true, "pattern": "^[A-Z]{4}$", "standard": "ICAO-DOC-7910", "definition": "Four-letter location indicator assigned by ICAO in Doc 7910. Globally unique and the preferred key for operational and air traffic exchanges." },
+        { "name": "iata_code", "label": "IATA Location Identifier", "datatype": "string", "length": 3, "required": false, "unique": true, "pattern": "^[A-Z]{3}$", "standard": "IATA-RES-763", "definition": "Three-character location identifier assigned by IATA under Resolution 763. Used in commercial schedules, ticketing and baggage tags. Not every aerodrome has one, so it must never be used as the sole key." },
+        { "name": "name", "label": "Airport Name", "datatype": "string", "length": 150, "required": true, "definition": "Published name of the airport." },
+        { "name": "city_name", "label": "Served City Name", "datatype": "string", "length": 100, "required": false, "definition": "Name of the city or metropolitan area the airport serves." },
+        { "name": "iata_city_code", "label": "IATA City Code", "datatype": "string", "length": 3, "required": false, "pattern": "^[A-Z]{3}$", "standard": "IATA-RES-763", "definition": "Three-character identifier of the served metropolitan area. Differs from the airport identifier where a city has several airports." },
+        { "name": "country", "label": "Country", "datatype": "code", "code_list": "country", "required": true, "definition": "Country in which the airport is located, determining border and customs treatment of flights to and from it." },
+        { "name": "time_zone", "label": "Time Zone", "datatype": "code", "code_list": "time_zone", "required": false, "definition": "IANA time zone governing local time at the airport." },
+        { "name": "latitude", "label": "Latitude", "datatype": "latitude", "required": false, "min": -90, "max": 90, "definition": "Latitude of the aerodrome reference point in decimal degrees, WGS-84." },
+        { "name": "longitude", "label": "Longitude", "datatype": "longitude", "required": false, "min": -180, "max": 180, "definition": "Longitude of the aerodrome reference point in decimal degrees, WGS-84." }
+      ],
+      "quality_rules": [
+        { "id": "APT-001", "severity": "ERROR", "expression": "(latitude is None) == (longitude is None)", "definition": "Latitude and longitude are only meaningful as a pair." },
+        { "id": "APT-002", "severity": "WARNING", "expression": "iata_code is not None", "definition": "An airport without an IATA identifier cannot be scheduled commercially and is unlikely to appear in airline feeds." }
+      ]
+    },
+
+    {
+      "name": "airline",
+      "label": "Airline",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "IATA-RES-762",
+      "definition": "An aircraft operating agency. Held as reference data keyed on its ICAO designator; its commercial relationship with this airport is held separately as an Airline Operation.",
+      "natural_key": ["icao_designator"],
+      "attributes": [
+        { "name": "icao_designator", "label": "ICAO Airline Designator", "datatype": "string", "length": 3, "required": true, "pattern": "^[A-Z]{3}$", "standard": "ICAO-DOC-8585", "definition": "Three-letter designator assigned in ICAO Doc 8585. Unique and non-recycled within an operator's life, which makes it the correct master key." },
+        { "name": "iata_designator", "label": "IATA Airline Designator", "datatype": "string", "length": 3, "required": false, "pattern": "^[A-Z0-9]{2}[A-Z]?$", "standard": "IATA-RES-762", "definition": "Two-character designator assigned under IATA Resolution 762, optionally with a controlled duplicate suffix. IATA recycles these codes after an operator ceases, so it must never be the master key." },
+        { "name": "name", "label": "Airline Name", "datatype": "string", "length": 150, "required": true, "definition": "Trading name of the operator." },
+        { "name": "call_sign", "label": "Radio Telephony Call Sign", "datatype": "string", "length": 40, "required": false, "standard": "ICAO-DOC-8585", "definition": "Telephony designator used by air traffic control to address the operator." },
+        { "name": "country", "label": "Country of Registration", "datatype": "code", "code_list": "country", "required": false, "definition": "State that issued the operator's air operator certificate." },
+        { "name": "accounting_prefix", "label": "Accounting Prefix", "datatype": "string", "length": 3, "required": false, "pattern": "^[0-9]{3}$", "standard": "IATA-RES-762", "definition": "Three-digit numeric prefix identifying the carrier on traffic documents and interline settlement." }
+      ],
+      "quality_rules": [
+        { "id": "ARL-001", "severity": "WARNING", "expression": "iata_designator is not None", "definition": "An operator without an IATA designator cannot file commercial schedules through standard channels." }
+      ]
+    },
+
+    {
+      "name": "aircraft_type",
+      "label": "Aircraft Type",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "ICAO-DOC-8643",
+      "definition": "A model of aircraft, characterised by the physical and performance attributes that determine which infrastructure at the aerodrome can accept it.",
+      "natural_key": ["icao_type_designator"],
+      "attributes": [
+        { "name": "icao_type_designator", "label": "ICAO Aircraft Type Designator", "datatype": "string", "length": 4, "required": true, "pattern": "^[A-Z0-9]{2,4}$", "standard": "ICAO-DOC-8643", "definition": "Designator assigned in ICAO Doc 8643 and filed in item 9 of the ATC flight plan, for example A20N or B78X." },
+        { "name": "iata_type_code", "label": "IATA Aircraft Type Code", "datatype": "string", "length": 3, "required": false, "pattern": "^[A-Z0-9]{3}$", "standard": "IATA-SSIM", "definition": "Three-character code used in commercial schedules and reservation systems. Its granularity differs from the ICAO designator, so the two are related many-to-many in general and must be mapped, never equated." },
+        { "name": "manufacturer", "label": "Manufacturer", "datatype": "string", "length": 80, "required": true, "definition": "Aircraft manufacturer." },
+        { "name": "model_name", "label": "Model Name", "datatype": "string", "length": 100, "required": true, "definition": "Commercial model name of the aircraft." },
+        { "name": "wake_turbulence_category", "label": "Wake Turbulence Category", "datatype": "code", "code_list": "wake_turbulence_category", "required": true, "standard": "ICAO-DOC-4444", "definition": "Category determining wake turbulence separation minima behind this aircraft." },
+        { "name": "aerodrome_reference_code", "label": "Aerodrome Reference Code", "datatype": "code", "code_list": "aerodrome_reference_code", "required": true, "standard": "ICAO-ANNEX-14", "definition": "Annex 14 code element combination the aircraft requires. This is the single attribute that drives stand, taxiway and runway compatibility." },
+        { "name": "wingspan_m", "label": "Wingspan", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "standard": "ICAO-ANNEX-14", "definition": "Maximum wingspan in metres. Compared against stand and taxiway clearances." },
+        { "name": "length_m", "label": "Overall Length", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "definition": "Overall fuselage length in metres. Compared against stand depth." },
+        { "name": "outer_main_gear_span_m", "label": "Outer Main Gear Wheel Span", "datatype": "decimal", "required": false, "min": 0, "uom": "MTR", "standard": "ICAO-ANNEX-14", "definition": "Distance between the outer edges of the main gear wheels, the second element of the Annex 14 code letter determination." },
+        { "name": "mtow_kg", "label": "Maximum Take-Off Weight", "datatype": "decimal", "required": false, "min": 0, "uom": "KGM", "definition": "Maximum certificated take-off mass in kilograms. Drives pavement classification checks and landing charges." },
+        { "name": "typical_seats", "label": "Typical Seat Count", "datatype": "integer", "required": false, "min": 0, "definition": "Representative single-configuration seat count, used for gate lounge and reclaim unit sizing." },
+        { "name": "engine_type", "label": "Engine Type", "datatype": "code", "required": false, "allowed": ["JET", "TURBOPROP", "PISTON", "ELECTRIC"], "definition": "Propulsion type, which affects stand blast requirements and noise treatment." }
+      ],
+      "quality_rules": [
+        { "id": "ACT-001", "severity": "ERROR", "expression": "wingspan_m > 0 and length_m > 0", "definition": "Physical dimensions are mandatory because stand compatibility cannot be derived without them." },
+        { "id": "ACT-002", "severity": "WARNING", "expression": "mtow_kg is not None", "definition": "Maximum take-off weight is required for aeronautical billing." }
+      ]
+    },
+
+    {
+      "name": "wake_turbulence_category",
+      "label": "Wake Turbulence Category",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "ICAO-DOC-4444",
+      "definition": "Classification of an aircraft by the strength of the wake vortex it generates, which fixes the separation that must be applied to following traffic and therefore the achievable runway throughput.",
+      "natural_key": ["code"],
+      "attributes": [
+        { "name": "code", "label": "Category Code", "datatype": "string", "length": 2, "required": true, "definition": "Single-letter category code as filed in the ATC flight plan." },
+        { "name": "name", "label": "Category Name", "datatype": "string", "length": 40, "required": true, "definition": "Name of the category." },
+        { "name": "description", "label": "Description", "datatype": "text", "required": true, "definition": "Mass band and separation implication of the category." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "aerodrome_reference_code",
+      "label": "Aerodrome Reference Code",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "ICAO-ANNEX-14",
+      "definition": "The ICAO Annex 14 code, made of a code number for reference field length and a code letter for wingspan and main gear span. It is the common currency in which aircraft requirements and infrastructure capability are both expressed, so compatibility becomes a comparison rather than a judgement.",
+      "natural_key": ["code"],
+      "attributes": [
+        { "name": "code", "label": "Reference Code", "datatype": "string", "length": 3, "required": true, "pattern": "^[1-4][A-F]$", "definition": "Concatenated code number and code letter, for example 4E." },
+        { "name": "code_number", "label": "Code Number", "datatype": "integer", "required": true, "min": 1, "max": 4, "standard": "ICAO-ANNEX-14", "definition": "Element 1 of the reference code, derived from the aeroplane reference field length." },
+        { "name": "code_letter", "label": "Code Letter", "datatype": "string", "length": 1, "required": true, "pattern": "^[A-F]$", "standard": "ICAO-ANNEX-14", "definition": "Element 2 of the reference code, derived from wingspan and outer main gear wheel span." },
+        { "name": "wingspan_min_m", "label": "Wingspan Lower Bound", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "definition": "Inclusive lower bound of the wingspan band for the code letter, in metres." },
+        { "name": "wingspan_max_m", "label": "Wingspan Upper Bound", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "definition": "Exclusive upper bound of the wingspan band for the code letter, in metres." },
+        { "name": "reference_field_length_min_m", "label": "Reference Field Length Lower Bound", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "definition": "Inclusive lower bound of the aeroplane reference field length band for the code number, in metres." },
+        { "name": "example_aircraft", "label": "Representative Aircraft", "datatype": "string", "length": 100, "required": false, "definition": "Well-known aircraft in this code, given to make the band tangible to non-specialist users." }
+      ],
+      "quality_rules": [
+        { "id": "ARC-001", "severity": "ERROR", "expression": "wingspan_max_m > wingspan_min_m", "definition": "The wingspan band must be non-empty." },
+        { "id": "ARC-002", "severity": "ERROR", "expression": "code == str(code_number) + code_letter", "definition": "The composite code must agree with its two elements." }
+      ]
+    },
+
+    {
+      "name": "surface_composition",
+      "label": "Surface Composition",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "AIXM-5.1",
+      "definition": "Material composition of a movement area surface, taken from the AIXM 5.1 SurfaceCompositionType code list. Determines maintenance regime, friction expectations and permissible aircraft loading.",
+      "natural_key": ["code"],
+      "attributes": [
+        { "name": "code", "label": "Composition Code", "datatype": "string", "length": 20, "required": true, "definition": "AIXM code value, for example ASPH or CONC." },
+        { "name": "name", "label": "Composition Name", "datatype": "string", "length": 60, "required": true, "definition": "Human-readable name of the surface material." },
+        { "name": "is_paved", "label": "Paved Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the surface is a hard, prepared pavement." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "service_type",
+      "label": "Service Type",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "IATA-SSIM",
+      "definition": "Single-character code classifying the commercial and operational nature of a flight, as defined in IATA SSIM Appendix C. Drives whether a movement is billed, counted in scheduled traffic statistics and offered passenger facilities.",
+      "natural_key": ["code"],
+      "attributes": [
+        { "name": "code", "label": "Service Type Code", "datatype": "string", "length": 1, "required": true, "pattern": "^[A-Z0-9]$", "standard": "IATA-SSIM", "definition": "SSIM Appendix C service type code, for example J for scheduled passenger normal service." },
+        { "name": "name", "label": "Service Type Name", "datatype": "string", "length": 80, "required": true, "definition": "Name of the service type." },
+        { "name": "is_scheduled", "label": "Scheduled Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when movements of this type count as scheduled traffic for reporting." },
+        { "name": "carries_passengers", "label": "Passenger Carrying Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the service may carry revenue passengers, which determines whether terminal resources must be allocated." },
+        { "name": "carries_cargo", "label": "Cargo Carrying Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when the service may carry cargo or mail as its primary payload." }
+      ],
+      "quality_rules": [
+        { "id": "SVC-001", "severity": "ERROR", "expression": "not is_scheduled or carries_passengers or carries_cargo", "definition": "A scheduled service must carry passengers, cargo or both. Non-revenue types such as positioning, test and training flights legitimately carry neither." }
+      ]
+    },
+
+    {
+      "name": "movement_type",
+      "label": "Movement Type",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "ACRIS",
+      "definition": "Direction of an aircraft movement relative to this aerodrome, per the ACRIS semantic model. Every operational event, resource allocation and charge attaches to exactly one movement.",
+      "natural_key": ["code"],
+      "attributes": [
+        { "name": "code", "label": "Movement Type Code", "datatype": "string", "length": 3, "required": true, "definition": "Code for the movement direction: ARR, DEP or TRN." },
+        { "name": "name", "label": "Movement Type Name", "datatype": "string", "length": 40, "required": true, "definition": "Name of the movement type." },
+        { "name": "description", "label": "Description", "datatype": "text", "required": true, "definition": "Operational meaning of the movement type." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "traffic_type",
+      "label": "Traffic Type",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "ACRIS",
+      "definition": "Classification of a movement by the border-control regime that applies to its passengers. It is the attribute that decides which piers, gates and passenger flows a flight may use, so it is safety- and compliance-relevant rather than merely statistical.",
+      "natural_key": ["code"],
+      "attributes": [
+        { "name": "code", "label": "Traffic Type Code", "datatype": "string", "length": 15, "required": true, "definition": "Code for the traffic type, for example DOMESTIC or INTERNATIONAL." },
+        { "name": "name", "label": "Traffic Type Name", "datatype": "string", "length": 60, "required": true, "definition": "Name of the traffic type." },
+        { "name": "requires_border_control", "label": "Border Control Required", "datatype": "boolean", "required": true, "definition": "True when passengers must pass a border control post, which constrains the gates and piers usable by the flight." },
+        { "name": "requires_customs", "label": "Customs Control Required", "datatype": "boolean", "required": true, "definition": "True when passengers and baggage are subject to customs control on arrival." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "delay_code",
+      "label": "Delay Code",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "IATA-AHM-730",
+      "definition": "Standard code attributing the cause of a departure delay, per IATA AHM 730. Because delay cost is allocated between the airport, the airline and the handler on the basis of this code, its definitions are contractually significant.",
+      "natural_key": ["code"],
+      "attributes": [
+        { "name": "code", "label": "Delay Code", "datatype": "string", "length": 2, "required": true, "pattern": "^[0-9A-Z]{2}$", "standard": "IATA-AHM-730", "definition": "Two-character IATA delay code." },
+        { "name": "name", "label": "Delay Reason", "datatype": "string", "length": 120, "required": true, "definition": "Short description of the delay cause." },
+        { "name": "category", "label": "Delay Category", "datatype": "code", "required": true, "allowed": ["AIRLINE", "AIRPORT", "GROUND_HANDLING", "ATFM", "WEATHER", "GOVERNMENT", "REACTIONARY", "MISCELLANEOUS"], "definition": "Accountability grouping into which the code falls, used for cost allocation and performance reporting." },
+        { "name": "responsible_party", "label": "Responsible Party", "datatype": "string", "length": 60, "required": false, "definition": "Party ordinarily accountable for delays carrying this code under the airport's operating agreements." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "baggage_status_code",
+      "label": "Baggage Status Code",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "IATA-RP-1745",
+      "definition": "A milestone in a bag's journey, normalised from the baggage handling events exchanged in IATA Recommended Practice 1745 messages. The airport's baggage handling system and the airline departure control systems must agree on this vocabulary for reconciliation to work; the codes below are the airport's normalised set, mapped to the message-level values on ingest.",
+      "natural_key": ["code"],
+      "attributes": [
+        { "name": "code", "label": "Status Code", "datatype": "string", "length": 20, "required": true, "definition": "Normalised baggage milestone code, for example CHECKED_IN or LOADED." },
+        { "name": "name", "label": "Status Name", "datatype": "string", "length": 80, "required": true, "definition": "Name of the baggage status." },
+        { "name": "is_terminal_status", "label": "Terminal Status Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when the status ends the bag's journey at this airport and no further event is expected." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "season",
+      "label": "Scheduling Season",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "IATA-WSG",
+      "definition": "A scheduling period defined by IATA, either Northern Summer or Northern Winter. Slots, capacity declarations and published schedules are all bounded by a season, so it is the natural validity window for much operational reference data.",
+      "natural_key": ["code"],
+      "attributes": [
+        { "name": "code", "label": "Season Code", "datatype": "string", "length": 5, "required": true, "pattern": "^[SW][0-9]{2}$", "standard": "IATA-SSIM", "definition": "Season code in SSIM form, for example S26 for Northern Summer 2026." },
+        { "name": "name", "label": "Season Name", "datatype": "string", "length": 60, "required": true, "definition": "Descriptive name of the season." },
+        { "name": "start_date", "label": "Season Start Date", "datatype": "date", "required": true, "standard": "IATA-WSG", "definition": "First date of the season, being the last Sunday in March for Northern Summer and the last Sunday in October for Northern Winter." },
+        { "name": "end_date", "label": "Season End Date", "datatype": "date", "required": true, "definition": "Last date of the season." }
+      ],
+      "quality_rules": [
+        { "id": "SEA-001", "severity": "ERROR", "expression": "end_date > start_date", "definition": "A season must end after it starts." }
+      ]
+    },
+
+    {
+      "name": "slot_coordination_level",
+      "label": "Slot Coordination Level",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "IATA-WSG",
+      "definition": "The IATA Worldwide Airport Slot Guidelines designation of how airport capacity is allocated, ranging from no intervention to full coordination. It determines whether an airline must hold a slot to operate.",
+      "natural_key": ["code"],
+      "attributes": [
+        { "name": "code", "label": "Level Code", "datatype": "string", "length": 2, "required": true, "definition": "Coordination level, 1, 2 or 3." },
+        { "name": "name", "label": "Level Name", "datatype": "string", "length": 60, "required": true, "definition": "Name of the coordination level." },
+        { "name": "description", "label": "Description", "datatype": "text", "required": true, "definition": "What the level requires of airlines and of the airport." }
+      ],
+      "quality_rules": []
+    }
+  ]
+}

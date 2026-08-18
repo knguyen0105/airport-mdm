@@ -1,0 +1,70 @@
+icao_code,iata_code,name,city_name,iata_city_code,country,time_zone,latitude,longitude
+VVNB,HAN,Noi Bai International Airport,Hanoi,HAN,VN,Asia/Ho_Chi_Minh,21.2212,105.8072
+VVTS,SGN,Tan Son Nhat International Airport,Ho Chi Minh City,SGN,VN,Asia/Ho_Chi_Minh,10.8188,106.6519
+VVDN,DAD,Da Nang International Airport,Da Nang,DAD,VN,Asia/Ho_Chi_Minh,16.0439,108.1994
+VVCI,HPH,Cat Bi International Airport,Hai Phong,HPH,VN,Asia/Ho_Chi_Minh,20.8194,106.7250
+VVVD,VDO,Van Don International Airport,Ha Long,VDO,VN,Asia/Ho_Chi_Minh,21.1178,107.4144
+VVCR,CXR,Cam Ranh International Airport,Nha Trang,CXR,VN,Asia/Ho_Chi_Minh,11.9982,109.2192
+VVPB,HUI,Phu Bai International Airport,Hue,HUI,VN,Asia/Ho_Chi_Minh,16.4015,107.7025
+VVVH,VII,Vinh Airport,Vinh,VII,VN,Asia/Ho_Chi_Minh,18.7376,105.6709
+VVPQ,PQC,Phu Quoc International Airport,Phu Quoc,PQC,VN,Asia/Ho_Chi_Minh,10.1698,103.9931
+VVDL,DLI,Lien Khuong Airport,Da Lat,DLI,VN,Asia/Ho_Chi_Minh,11.7500,108.3667
+VVPC,UIH,Phu Cat Airport,Quy Nhon,UIH,VN,Asia/Ho_Chi_Minh,13.9550,109.0422
+VVTX,THD,Tho Xuan Airport,Thanh Hoa,THD,VN,Asia/Ho_Chi_Minh,19.9017,105.4678
+VVCA,VCL,Chu Lai Airport,Tam Ky,VCL,VN,Asia/Ho_Chi_Minh,15.4033,108.7060
+VVCS,VCS,Con Dao Airport,Con Dao,VCS,VN,Asia/Ho_Chi_Minh,8.7318,106.6329
+VVBM,BMV,Buon Ma Thuot Airport,Buon Ma Thuot,BMV,VN,Asia/Ho_Chi_Minh,12.6683,108.1200
+VVTH,TBB,Dong Tac Airport,Tuy Hoa,TBB,VN,Asia/Ho_Chi_Minh,13.0496,109.3337
+VVRG,VKG,Rach Gia Airport,Rach Gia,VKG,VN,Asia/Ho_Chi_Minh,9.9580,105.1324
+VVPK,PXU,Pleiku Airport,Pleiku,PXU,VN,Asia/Ho_Chi_Minh,14.0045,108.0170
+VVCM,CAH,Ca Mau Airport,Ca Mau,CAH,VN,Asia/Ho_Chi_Minh,9.1777,105.1778
+VVDB,DIN,Dien Bien Airport,Dien Bien Phu,DIN,VN,Asia/Ho_Chi_Minh,21.3975,103.0080
+RKSI,ICN,Incheon International Airport,Seoul,SEL,KR,Asia/Seoul,37.4692,126.4505
+RKPK,PUS,Gimhae International Airport,Busan,PUS,KR,Asia/Seoul,35.1795,128.9382
+RJAA,NRT,Narita International Airport,Tokyo,TYO,JP,Asia/Tokyo,35.7647,140.3863
+RJTT,HND,Tokyo Haneda Airport,Tokyo,TYO,JP,Asia/Tokyo,35.5533,139.7811
+RJBB,KIX,Kansai International Airport,Osaka,OSA,JP,Asia/Tokyo,34.4347,135.2441
+RJGG,NGO,Chubu Centrair International Airport,Nagoya,NGO,JP,Asia/Tokyo,34.8584,136.8054
+ZBAA,PEK,Beijing Capital International Airport,Beijing,BJS,CN,Asia/Shanghai,40.0801,116.5846
+ZSPD,PVG,Shanghai Pudong International Airport,Shanghai,SHA,CN,Asia/Shanghai,31.1443,121.8083
+ZGGG,CAN,Guangzhou Baiyun International Airport,Guangzhou,CAN,CN,Asia/Shanghai,23.3924,113.2988
+ZUUU,CTU,Chengdu Shuangliu International Airport,Chengdu,CTU,CN,Asia/Chongqing,30.5785,103.9471
+ZPPP,KMG,Kunming Changshui International Airport,Kunming,KMG,CN,Asia/Chongqing,25.1019,102.9292
+VHHH,HKG,Hong Kong International Airport,Hong Kong,HKG,HK,Asia/Hong_Kong,22.3080,113.9185
+RCTP,TPE,Taiwan Taoyuan International Airport,Taipei,TPE,TW,Asia/Taipei,25.0777,121.2328
+RCKH,KHH,Kaohsiung International Airport,Kaohsiung,KHH,TW,Asia/Taipei,22.5771,120.3499
+VTBS,BKK,Suvarnabhumi Airport,Bangkok,BKK,TH,Asia/Bangkok,13.6900,100.7501
+VTBD,DMK,Don Mueang International Airport,Bangkok,BKK,TH,Asia/Bangkok,13.9126,100.6068
+WSSS,SIN,Singapore Changi Airport,Singapore,SIN,SG,Asia/Singapore,1.3644,103.9915
+WMKK,KUL,Kuala Lumpur International Airport,Kuala Lumpur,KUL,MY,Asia/Kuala_Lumpur,2.7456,101.7099
+RPLL,MNL,Ninoy Aquino International Airport,Manila,MNL,PH,Asia/Manila,14.5086,121.0194
+WIII,CGK,Soekarno-Hatta International Airport,Jakarta,JKT,ID,Asia/Jakarta,-6.1256,106.6559
+VDPP,PNH,Phnom Penh International Airport,Phnom Penh,PNH,KH,Asia/Phnom_Penh,11.5466,104.8441
+VDSR,REP,Siem Reap Angkor International Airport,Siem Reap,REP,KH,Asia/Phnom_Penh,13.3688,103.8148
+VLVT,VTE,Wattay International Airport,Vientiane,VTE,LA,Asia/Vientiane,17.9883,102.5633
+VLLB,LPQ,Luang Prabang International Airport,Luang Prabang,LPQ,LA,Asia/Vientiane,19.8973,102.1608
+VYYY,RGN,Yangon International Airport,Yangon,RGN,MM,Asia/Yangon,16.9073,96.1332
+WBSB,BWN,Brunei International Airport,Bandar Seri Begawan,BWN,BN,Asia/Brunei,4.9442,114.9283
+VIDP,DEL,Indira Gandhi International Airport,Delhi,DEL,IN,Asia/Kolkata,28.5562,77.1000
+VABB,BOM,Chhatrapati Shivaji Maharaj International Airport,Mumbai,BOM,IN,Asia/Kolkata,19.0887,72.8679
+OMDB,DXB,Dubai International Airport,Dubai,DXB,AE,Asia/Dubai,25.2528,55.3644
+OTHH,DOH,Hamad International Airport,Doha,DOH,QA,Asia/Qatar,25.2731,51.6081
+LTFM,IST,Istanbul Airport,Istanbul,IST,TR,Europe/Istanbul,41.2753,28.7519
+UUEE,SVO,Sheremetyevo International Airport,Moscow,MOW,RU,Europe/Moscow,55.9726,37.4146
+UTTT,TAS,Tashkent International Airport,Tashkent,TAS,UZ,Asia/Tashkent,41.2579,69.2812
+UAAA,ALA,Almaty International Airport,Almaty,ALA,KZ,Asia/Almaty,43.3521,77.0405
+ZMCK,UBN,Chinggis Khaan International Airport,Ulaanbaatar,ULN,MN,Asia/Ulaanbaatar,47.6533,106.8197
+LFPG,CDG,Paris Charles de Gaulle Airport,Paris,PAR,FR,Europe/Paris,49.0097,2.5479
+EDDF,FRA,Frankfurt Airport,Frankfurt,FRA,DE,Europe/Berlin,50.0333,8.5706
+EGLL,LHR,London Heathrow Airport,London,LON,GB,Europe/London,51.4706,-0.4619
+EHAM,AMS,Amsterdam Airport Schiphol,Amsterdam,AMS,NL,Europe/Amsterdam,52.3086,4.7639
+LIRF,FCO,Rome Fiumicino Airport,Rome,ROM,IT,Europe/Rome,41.8003,12.2389
+LEMD,MAD,Adolfo Suarez Madrid-Barajas Airport,Madrid,MAD,ES,Europe/Madrid,40.4719,-3.5626
+HAAB,ADD,Addis Ababa Bole International Airport,Addis Ababa,ADD,ET,Africa/Addis_Ababa,8.9779,38.7993
+KLAX,LAX,Los Angeles International Airport,Los Angeles,LAX,US,America/Los_Angeles,33.9425,-118.4081
+KSFO,SFO,San Francisco International Airport,San Francisco,SFO,US,America/Los_Angeles,37.6189,-122.3750
+KJFK,JFK,John F Kennedy International Airport,New York,NYC,US,America/New_York,40.6398,-73.7789
+CYVR,YVR,Vancouver International Airport,Vancouver,YVR,CA,America/Vancouver,49.1939,-123.1844
+YMML,MEL,Melbourne Airport,Melbourne,MEL,AU,Australia/Melbourne,-37.6733,144.8433
+YSSY,SYD,Sydney Kingsford Smith Airport,Sydney,SYD,AU,Australia/Sydney,-33.9461,151.1772
+NZAA,AKL,Auckland Airport,Auckland,AKL,NZ,Pacific/Auckland,-37.0081,174.7917

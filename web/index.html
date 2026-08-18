@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airport MDM Console</title>
+<meta name="description" content="Browse, validate and govern the airport's master and reference data.">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%9B%AB</text></svg>">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <button class="btn icon navtoggle" id="nav-toggle" aria-label="Show navigation"
+            aria-expanded="false" aria-controls="sidebar">☰</button>
+
+    <a class="brand" href="#/overview">
+      <span class="mark" aria-hidden="true">✈</span>
+      <span>Airport MDM</span>
+      <span class="env" id="brand-env">VVNB</span>
+    </a>
+
+    <div class="searchbox" role="search">
+      <span class="icon" aria-hidden="true">⌕</span>
+      <input id="search" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Search records, codes and terms"
+             aria-label="Search records, codes and terms"
+             aria-expanded="false" aria-controls="search-results" role="combobox">
+      <kbd id="search-hint">/</kbd>
+      <div class="results" id="search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+
+    <span class="spacer"></span>
+
+    <div class="control">
+      <label for="business-date">As at</label>
+      <input type="date" id="business-date" aria-label="Business date to view the data as at">
+      <button class="btn icon" id="reset-date" title="Return to today" aria-label="Return to today">↺</button>
+    </div>
+
+    <button class="btn icon" id="theme-toggle" title="Switch between light and dark"
+            aria-label="Switch between light and dark">◐</button>
+  </header>
+
+  <div class="body">
+    <nav class="sidebar" id="sidebar" aria-label="Primary">
+      <div class="navgroup">
+        <h2>Overview</h2>
+        <a class="nav" href="#/overview"><span>Dashboard</span></a>
+        <a class="nav" href="#/quality"><span>Data quality</span><span class="tally" id="nav-quality"></span></a>
+        <a class="nav" href="#/change-requests"><span>Change requests</span><span class="tally" id="nav-cr"></span></a>
+        <a class="nav" href="#/audit"><span>Audit trail</span></a>
+      </div>
+      <div id="nav-entities"></div>
+      <div class="navgroup">
+        <h2>Reference</h2>
+        <a class="nav" href="#/glossary"><span>Business glossary</span></a>
+        <a class="nav" href="#/model"><span>Model &amp; standards</span></a>
+      </div>
+    </nav>
+
+    <main class="main" id="main" tabindex="-1">
+      <div class="loading-state"><div class="spinner" role="status" aria-label="Loading"></div></div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal"></div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

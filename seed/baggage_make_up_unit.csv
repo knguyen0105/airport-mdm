@@ -1,0 +1,11 @@
+terminal,designator,unit_type,container_positions,is_operational
+VVNB|T1,M1,CAROUSEL,14,true
+VVNB|T1,M2,CAROUSEL,14,true
+VVNB|T1,M3,LATERAL,8,true
+VVNB|T1,M4,LATERAL,8,true
+VVNB|T1,M5,CHUTE,4,true
+VVNB|T2,M6,CAROUSEL,16,true
+VVNB|T2,M7,CAROUSEL,16,true
+VVNB|T2,M8,LATERAL,10,true
+VVNB|T2,M9,LATERAL,10,true
+VVNB|T2,M10,CHUTE,4,true

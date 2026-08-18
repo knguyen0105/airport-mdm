@@ -1,0 +1,65 @@
+{
+  "subject_area": "OPERATIONAL_REF",
+  "entities": [
+    {
+      "name": "handling_service",
+      "label": "Ground Handling Service",
+      "entity_class": "reference",
+      "change_control": "SYNDICATED",
+      "standard": "IATA-AHM-810",
+      "definition": "A service in the catalogue of Annex A to the IATA Standard Ground Handling Agreement. Using the SGHA sections verbatim means a licence, a contract and an invoice line all name the same thing.",
+      "natural_key": ["section_code"],
+      "attributes": [
+        { "name": "section_code", "label": "SGHA Section Code", "datatype": "string", "length": 8, "required": true, "pattern": "^[0-9]{1,2}(\\.[0-9]{1,2})?$", "standard": "IATA-AHM-810", "definition": "Section or sub-section number in SGHA Annex A, for example 3 for Passenger Services or 5.1 for Ramp Unit Load Device handling." },
+        { "name": "name", "label": "Service Name", "datatype": "string", "length": 120, "required": true, "definition": "Name of the service as given in Annex A." },
+        { "name": "description", "label": "Description", "datatype": "text", "required": false, "definition": "Scope of the service." },
+        { "name": "is_airside", "label": "Airside Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when supplying the service requires airside access, and therefore an airside permit and licence." },
+        { "name": "is_safety_critical", "label": "Safety Critical Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when the service directly affects flight safety, such as loading, de-icing or fuelling. Drives audit frequency and competence evidence requirements." }
+      ],
+      "quality_rules": [
+        { "id": "HSV-001", "severity": "ERROR", "expression": "all(part.isdigit() for part in section_code.split('.'))", "definition": "An SGHA section code is a section number, optionally followed by a dot and a sub-section number." }
+      ]
+    },
+
+    {
+      "name": "operating_hours",
+      "label": "Operating Hours",
+      "entity_class": "master",
+      "change_control": "STEWARDED",
+      "standard": "ACRIS",
+      "definition": "The hours during which a mastered resource is available, expressed per day of week in the aerodrome's local time. Held generically so that a checkpoint, a border post, a lounge and a car park all express availability the same way, which is what makes a single capacity view possible.",
+      "natural_key": ["resource_entity", "resource_mdm_id", "day_of_week", "sequence_no"],
+      "attributes": [
+        { "name": "resource_entity", "label": "Resource Entity Name", "datatype": "string", "length": 40, "required": true, "definition": "Name of the entity type whose resource these hours describe, for example security_checkpoint." },
+        { "name": "resource_mdm_id", "label": "Resource Identifier", "datatype": "string", "length": 40, "required": true, "definition": "MDM identifier of the resource these hours describe." },
+        { "name": "day_of_week", "label": "Day of Week", "datatype": "integer", "required": true, "min": 1, "max": 7, "standard": "ISO-8601", "definition": "Day of week per ISO 8601, where 1 is Monday and 7 is Sunday." },
+        { "name": "sequence_no", "label": "Interval Sequence", "datatype": "integer", "required": true, "min": 1, "default": 1, "definition": "Ordinal of the interval within the day, allowing split operating periods such as a morning and an evening bank." },
+        { "name": "open_time", "label": "Opening Time", "datatype": "time", "required": true, "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$", "definition": "Local opening time in HH:MM." },
+        { "name": "close_time", "label": "Closing Time", "datatype": "time", "required": true, "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$", "definition": "Local closing time in HH:MM. A value earlier than the opening time means the interval runs past midnight into the following day." },
+        { "name": "is_24_hour", "label": "Continuous Operation Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when the resource operates continuously on that day, in which case the times are informational." }
+      ],
+      "quality_rules": [
+        { "id": "OPH-001", "severity": "ERROR", "expression": "is_24_hour or open_time != close_time", "definition": "An interval of zero length is not a valid operating period." }
+      ]
+    },
+
+    {
+      "name": "source_system",
+      "label": "Source System",
+      "entity_class": "reference",
+      "change_control": "STEWARDED",
+      "standard": "ACRIS",
+      "definition": "An application that contributes data to, or consumes data from, the MDM. Registering sources explicitly is what makes survivorship deterministic: a trust rank here decides which value wins when two systems disagree.",
+      "natural_key": ["system_code"],
+      "attributes": [
+        { "name": "system_code", "label": "System Code", "datatype": "string", "length": 20, "required": true, "definition": "Short code identifying the system, for example AODB or AIP." },
+        { "name": "name", "label": "System Name", "datatype": "string", "length": 100, "required": true, "definition": "Full name of the system." },
+        { "name": "role", "label": "Integration Role", "datatype": "code", "required": true, "allowed": ["CONTRIBUTOR", "CONSUMER", "BIDIRECTIONAL"], "definition": "Whether the system supplies data, receives data, or both." },
+        { "name": "trust_rank", "label": "Trust Rank", "datatype": "integer", "required": true, "min": 1, "max": 99, "definition": "Survivorship precedence, where 1 is the most authoritative. When two contributors supply different values for the same attribute, the lower rank wins." },
+        { "name": "owner_organization", "label": "Owning Organization", "datatype": "ref", "target": "organization", "required": false, "definition": "Organisation accountable for the system." },
+        { "name": "is_active", "label": "Active Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the integration is live." }
+      ],
+      "quality_rules": []
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+terminal,code,name,traffic_capability,level_count,is_operational
+VVNB|T1,A,Lobby A,DOMESTIC,2,true
+VVNB|T1,B,Lobby B,DOMESTIC,2,true
+VVNB|T1,E,Hall E,DOMESTIC,1,true
+VVNB|T2,C,North Concourse C,INTERNATIONAL,4,true
+VVNB|T2,D,South Concourse D,INTERNATIONAL,3,true

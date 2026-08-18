@@ -1,0 +1,215 @@
+{
+  "model_name": "Airport Canonical Reference Data Model",
+  "model_version": "1.0.0",
+  "owner": "Airport Data Governance Office",
+  "description": "Canonical, standards-aligned model for airport master and reference data. This file is the single source of truth: physical DDL, data-quality rules, the REST contract and the published business glossary are all generated from it.",
+
+  "standards_register": [
+    {
+      "id": "ISO-3166-1",
+      "title": "ISO 3166-1 Codes for the representation of names of countries and their subdivisions",
+      "authority": "ISO",
+      "usage": "Country identification on all addresses, nationalities and route endpoints."
+    },
+    {
+      "id": "ISO-4217",
+      "title": "ISO 4217 Currency codes",
+      "authority": "ISO",
+      "usage": "Monetary amounts in tariffs, charges and concession agreements."
+    },
+    {
+      "id": "ISO-639-1",
+      "title": "ISO 639-1 Codes for the representation of names of languages",
+      "authority": "ISO",
+      "usage": "Language of passenger-facing content and announcements."
+    },
+    {
+      "id": "ISO-8601",
+      "title": "ISO 8601 Date and time format",
+      "authority": "ISO",
+      "usage": "All date, time and duration values, stored in UTC."
+    },
+    {
+      "id": "IANA-TZ",
+      "title": "IANA Time Zone Database",
+      "authority": "IANA",
+      "usage": "Local time derivation for schedules and operating hours."
+    },
+    {
+      "id": "UNECE-REC20",
+      "title": "UN/CEFACT Recommendation 20 Codes for Units of Measure Used in International Trade",
+      "authority": "UNECE",
+      "usage": "Units for all physical quantities (length, mass, area, volume)."
+    },
+    {
+      "id": "ISO-17442",
+      "title": "ISO 17442 Legal Entity Identifier (LEI)",
+      "authority": "ISO / GLEIF",
+      "usage": "Globally unique identification of legal parties, used as the preferred match key when consolidating supplier and airline records."
+    },
+    {
+      "id": "ITU-E.164",
+      "title": "ITU-T Recommendation E.164 The international public telecommunication numbering plan",
+      "authority": "ITU-T",
+      "usage": "Format of every telephone number held against a business partner."
+    },
+    {
+      "id": "ICAO-DOC-7910",
+      "title": "ICAO Doc 7910 Location Indicators",
+      "authority": "ICAO",
+      "usage": "Four-letter location indicator for the aerodrome and all route endpoints."
+    },
+    {
+      "id": "ICAO-DOC-8585",
+      "title": "ICAO Doc 8585 Designators for Aircraft Operating Agencies, Aeronautical Authorities and Services",
+      "authority": "ICAO",
+      "usage": "Three-letter airline designator and radio telephony call sign."
+    },
+    {
+      "id": "ICAO-DOC-8643",
+      "title": "ICAO Doc 8643 Aircraft Type Designators",
+      "authority": "ICAO",
+      "usage": "Aircraft type designation used in the ATC flight plan."
+    },
+    {
+      "id": "ICAO-DOC-4444",
+      "title": "ICAO Doc 4444 Procedures for Air Navigation Services - Air Traffic Management",
+      "authority": "ICAO",
+      "usage": "Wake turbulence categories and separation minima."
+    },
+    {
+      "id": "ICAO-ANNEX-14",
+      "title": "ICAO Annex 14 Aerodromes, Volume I Aerodrome Design and Operations",
+      "authority": "ICAO",
+      "usage": "Aerodrome reference code, runway and taxiway design characteristics, declared distances."
+    },
+    {
+      "id": "ICAO-ANNEX-15",
+      "title": "ICAO Annex 15 Aeronautical Information Services",
+      "authority": "ICAO",
+      "usage": "Obligation to publish accurate, timely aerodrome data; AIRAC effective dating."
+    },
+    {
+      "id": "AIXM-5.1",
+      "title": "Aeronautical Information Exchange Model 5.1",
+      "authority": "EUROCONTROL / FAA",
+      "usage": "Structure and vocabulary for physical aerodrome infrastructure entities."
+    },
+    {
+      "id": "IATA-RES-763",
+      "title": "IATA Resolution 763 Location Identifiers",
+      "authority": "IATA",
+      "usage": "Three-character location identifier for the aerodrome and city."
+    },
+    {
+      "id": "IATA-RES-762",
+      "title": "IATA Resolution 762 Airline Designators",
+      "authority": "IATA",
+      "usage": "Two-character airline designator used in commercial schedules and ticketing."
+    },
+    {
+      "id": "IATA-SSIM",
+      "title": "IATA Standard Schedules Information Manual",
+      "authority": "IATA",
+      "usage": "Service type codes, seasons, schedule data element formats."
+    },
+    {
+      "id": "IATA-AHM-730",
+      "title": "IATA Airport Handling Manual 730 Codes to be Used in Aircraft Movement and Diversion Messages",
+      "authority": "IATA",
+      "usage": "Standard two-character delay codes."
+    },
+    {
+      "id": "IATA-AHM-810",
+      "title": "IATA Airport Handling Manual 810 Standard Ground Handling Agreement, Annex A",
+      "authority": "IATA",
+      "usage": "Catalogue of ground handling service sections and sub-sections."
+    },
+    {
+      "id": "IATA-RP-1745",
+      "title": "IATA Recommended Practice 1745 Baggage Information Messages",
+      "authority": "IATA",
+      "usage": "Baggage status codes carried in BSM/BPM messages."
+    },
+    {
+      "id": "IATA-WSG",
+      "title": "IATA Worldwide Airport Slot Guidelines",
+      "authority": "IATA / ACI / WWACG",
+      "usage": "Slot coordination level, scheduling seasons, capacity declaration."
+    },
+    {
+      "id": "ACRIS",
+      "title": "ACI Airport Community Recommended Information Services - Semantic Model",
+      "authority": "ACI World",
+      "usage": "Canonical naming and structure for airport resources, flights and movements."
+    },
+    {
+      "id": "ICAO-DOC-9303",
+      "title": "ICAO Doc 9303 Machine Readable Travel Documents",
+      "authority": "ICAO",
+      "usage": "Border control post capability and document reading requirements."
+    }
+  ],
+
+  "datatypes": {
+    "string":         { "sql": "TEXT",    "json": "string" },
+    "text":           { "sql": "TEXT",    "json": "string" },
+    "integer":        { "sql": "INTEGER", "json": "integer" },
+    "decimal":        { "sql": "REAL",    "json": "number" },
+    "boolean":        { "sql": "INTEGER", "json": "boolean" },
+    "date":           { "sql": "TEXT",    "json": "string", "format": "date" },
+    "timestamp":      { "sql": "TEXT",    "json": "string", "format": "date-time" },
+    "time":           { "sql": "TEXT",    "json": "string", "format": "time" },
+    "code":           { "sql": "TEXT",    "json": "string" },
+    "ref":            { "sql": "TEXT",    "json": "string" },
+    "latitude":       { "sql": "REAL",    "json": "number" },
+    "longitude":      { "sql": "REAL",    "json": "number" },
+    "json":           { "sql": "TEXT",    "json": "object" }
+  },
+
+  "governance_block": {
+    "description": "Bitemporal and stewardship columns applied uniformly to every reference and master entity. Business time answers 'what was true at the airport on date D'. System time answers 'what did the MDM believe on timestamp T'. Together they make every published extract reproducible and auditable, which is what ICAO Annex 15 data-integrity obligations require.",
+    "columns": [
+      { "name": "mdm_id",          "datatype": "string",    "required": true,  "definition": "Immutable surrogate identifier of the real-world thing. Never reused, never carries business meaning, stable across all versions and all source systems." },
+      { "name": "version_no",      "datatype": "integer",   "required": true,  "definition": "Monotonically increasing version counter for the mdm_id. Version 1 is the record as first mastered." },
+      { "name": "valid_from",      "datatype": "date",      "required": true,  "definition": "Business effective date on which this version's attribute values become true in the real world. For aeronautical data this is normally an AIRAC effective date." },
+      { "name": "valid_to",        "datatype": "date",      "required": true,  "definition": "Business date on which this version ceases to be true, exclusive. Open-ended versions carry 9999-12-31." },
+      { "name": "recorded_from",   "datatype": "timestamp", "required": true,  "definition": "System time at which this version was recorded in the MDM. Set by the platform, never by a source." },
+      { "name": "recorded_to",     "datatype": "timestamp", "required": true,  "definition": "System time at which this version was superseded or logically deleted, exclusive. Open rows carry 9999-12-31T23:59:59Z." },
+      { "name": "is_current",      "datatype": "boolean",   "required": true,  "definition": "Convenience flag, true when recorded_to is open. Maintained by the platform to keep the common query path cheap." },
+      { "name": "lifecycle_state", "datatype": "code",      "required": true,  "definition": "Governance state of the record: DRAFT, PENDING_APPROVAL, ACTIVE, DEPRECATED or RETIRED.", "allowed": ["DRAFT", "PENDING_APPROVAL", "ACTIVE", "DEPRECATED", "RETIRED"] },
+      { "name": "source_system",   "datatype": "string",    "required": true,  "definition": "System of record that contributed the surviving values for this version, or MDM when the value was authored by a steward." },
+      { "name": "steward",         "datatype": "string",    "required": true,  "definition": "Accountable data steward role for this record, resolved from the entity's stewardship assignment at write time." },
+      { "name": "change_request",  "datatype": "string",    "required": false, "definition": "Identifier of the governed change request that authorised this version. Mandatory for entities whose change_control is GOVERNED." },
+      { "name": "created_by",      "datatype": "string",    "required": true,  "definition": "Principal that created this version." },
+      { "name": "created_at",      "datatype": "timestamp", "required": true,  "definition": "UTC instant at which this version was created." }
+    ]
+  },
+
+  "lifecycle_states": [
+    { "code": "DRAFT",            "definition": "Authored but not yet submitted. Never published to consumers." },
+    { "code": "PENDING_APPROVAL", "definition": "Submitted on a change request and awaiting steward or authority approval. Never published to consumers." },
+    { "code": "ACTIVE",           "definition": "Approved and published. The only state consumers may treat as authoritative." },
+    { "code": "DEPRECATED",       "definition": "Still published for backward compatibility but must not be used for new references. A successor is normally recorded." },
+    { "code": "RETIRED",          "definition": "Withdrawn from publication. Retained for historical queries against past business dates only." }
+  ],
+
+  "change_control_levels": [
+    { "code": "GOVERNED",  "definition": "Change requires an approved change request and, where the attribute is safety-relevant, sign-off by the accountable authority. Applies to aerodrome infrastructure and externally published identifiers." },
+    { "code": "STEWARDED", "definition": "Change requires a named data steward to author or approve it, but no formal change request." },
+    { "code": "SYNDICATED","definition": "Values are replicated from an external standards body. The MDM never authors them; it only accepts, versions and distributes them." }
+  ],
+
+  "severity_levels": [
+    { "code": "ERROR",   "definition": "Violation blocks publication. The record cannot reach ACTIVE." },
+    { "code": "WARNING", "definition": "Violation is recorded and reported to the steward but does not block publication." },
+    { "code": "INFO",    "definition": "Advisory observation used for completeness and enrichment metrics." }
+  ],
+
+  "subject_areas": [
+    { "id": "GLOBAL_REFERENCE",   "name": "Global Reference Data",       "definition": "Externally standardised code lists syndicated from ISO, ICAO, IATA and IANA. The airport consumes but never authors these values.", "steward": "Reference Data Steward" },
+    { "id": "AERODROME_INFRA",    "name": "Aerodrome Infrastructure",    "definition": "The physical and operational estate of the aerodrome: movement area, terminals and passenger-processing resources, modelled on AIXM 5.1 and the ACRIS semantic model.", "steward": "Airport Operations Data Steward" },
+    { "id": "BUSINESS_PARTNER",   "name": "Business Partner",            "definition": "Legal and operating parties the airport deals with, and their operating presence at the aerodrome.", "steward": "Commercial Data Steward" },
+    { "id": "OPERATIONAL_REF",    "name": "Operational Reference",       "definition": "Rules and catalogues that govern how resources are allocated and services are delivered.", "steward": "Airport Operations Data Steward" }
+  ]
+}

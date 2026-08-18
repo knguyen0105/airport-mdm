@@ -1,0 +1,11 @@
+terminal,designator,checkpoint_type,lane_count,throughput_pax_per_hour,has_ct_scanner,is_operational
+VVNB|T1,CP-A,PASSENGER_STANDARD,8,2400,false,true
+VVNB|T1,CP-B,PASSENGER_STANDARD,6,1800,true,true
+VVNB|T1,CP-E,PASSENGER_STANDARD,4,1200,false,true
+VVNB|T1,CP-P,PASSENGER_PRIORITY,2,600,true,true
+VVNB|T1,CP-S,STAFF,2,400,false,true
+VVNB|T1,CP-K,CREW,1,200,false,true
+VVNB|T2,CP-C,PASSENGER_STANDARD,8,2400,true,true
+VVNB|T2,CP-D,PASSENGER_PRIORITY,3,900,true,true
+VVNB|T2,CP-T,TRANSFER,2,500,true,true
+VVNB|T2,CP-W,STAFF,2,400,false,true

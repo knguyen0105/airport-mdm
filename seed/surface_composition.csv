@@ -1,0 +1,13 @@
+code,name,is_paved
+ASPH,Asphalt,true
+CONC,Concrete,true
+ASPH_CONC,Asphalt over concrete,true
+PEM,Partially concrete asphalt or bitumen-bound macadam,true
+MACADAM,Macadam or tarmacadam,true
+BRICK,Brick,true
+MATS,Landing mats or membrane,true
+GRASS,Grass or earth not treated,false
+GRAVEL,Gravel,false
+SAND,Sand,false
+WATER,Water,false
+OTHER,Other or unspecified composition,false

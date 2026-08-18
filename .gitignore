@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+airport_mdm.db
+airport_mdm.db-wal
+airport_mdm.db-shm
+preview.html

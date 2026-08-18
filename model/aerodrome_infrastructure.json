@@ -1,0 +1,439 @@
+{
+  "subject_area": "AERODROME_INFRA",
+  "entities": [
+    {
+      "name": "aerodrome",
+      "label": "Aerodrome",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "AIXM-5.1",
+      "definition": "The airport itself as a certificated aerodrome: the defined area of land and buildings intended for the arrival, departure and surface movement of aircraft. This is the root of the infrastructure hierarchy and the anchor for every physical resource the airport masters.",
+      "natural_key": ["icao_code"],
+      "attributes": [
+        { "name": "icao_code", "label": "ICAO Location Indicator", "datatype": "string", "length": 4, "required": true, "pattern": "^[A-Z]{4}$", "standard": "ICAO-DOC-7910", "definition": "Four-letter location indicator assigned to this aerodrome by ICAO." },
+        { "name": "iata_code", "label": "IATA Location Identifier", "datatype": "string", "length": 3, "required": true, "pattern": "^[A-Z]{3}$", "standard": "IATA-RES-763", "definition": "Three-character IATA location identifier for this aerodrome." },
+        { "name": "name", "label": "Aerodrome Name", "datatype": "string", "length": 150, "required": true, "definition": "Official published name of the aerodrome as it appears in the State AIP." },
+        { "name": "country", "label": "Country", "datatype": "code", "code_list": "country", "required": true, "definition": "State in which the aerodrome is located and which issues its certificate." },
+        { "name": "time_zone", "label": "Time Zone", "datatype": "code", "code_list": "time_zone", "required": true, "definition": "IANA time zone in which local operating times are expressed." },
+        { "name": "arp_latitude", "label": "Aerodrome Reference Point Latitude", "datatype": "latitude", "required": true, "min": -90, "max": 90, "standard": "ICAO-ANNEX-14", "definition": "Latitude of the aerodrome reference point in decimal degrees, WGS-84. The ARP is the designated geographical location of the aerodrome, near the geometric centre of the movement area." },
+        { "name": "arp_longitude", "label": "Aerodrome Reference Point Longitude", "datatype": "longitude", "required": true, "min": -180, "max": 180, "standard": "ICAO-ANNEX-14", "definition": "Longitude of the aerodrome reference point in decimal degrees, WGS-84." },
+        { "name": "elevation_m", "label": "Aerodrome Elevation", "datatype": "decimal", "required": true, "uom": "MTR", "standard": "ICAO-ANNEX-14", "definition": "Elevation of the highest point of the landing area above mean sea level, in metres." },
+        { "name": "magnetic_variation_deg", "label": "Magnetic Variation", "datatype": "decimal", "required": false, "min": -180, "max": 180, "uom": "DD", "definition": "Angular difference between true and magnetic north at the aerodrome, positive east. Required to reconcile true bearings held here with the magnetic designators painted on the runway." },
+        { "name": "reference_temperature_c", "label": "Aerodrome Reference Temperature", "datatype": "decimal", "required": false, "uom": "CEL", "standard": "ICAO-ANNEX-14", "definition": "Mean daily maximum temperature of the hottest month of the year, in degrees Celsius. An input to declared runway distance adequacy." },
+        { "name": "aerodrome_reference_code", "label": "Aerodrome Reference Code", "datatype": "code", "code_list": "aerodrome_reference_code", "required": true, "definition": "Highest Annex 14 reference code the aerodrome as a whole is designed and certificated to accept." },
+        { "name": "slot_coordination_level", "label": "Slot Coordination Level", "datatype": "code", "code_list": "slot_coordination_level", "required": true, "definition": "IATA Worldwide Airport Slot Guidelines coordination level in force." },
+        { "name": "operator_organization", "label": "Aerodrome Operator", "datatype": "ref", "target": "organization", "required": false, "definition": "Legal entity holding the aerodrome certificate and operating the airport." },
+        { "name": "certificate_reference", "label": "Aerodrome Certificate Reference", "datatype": "string", "length": 40, "required": false, "standard": "ICAO-ANNEX-14", "definition": "Reference of the aerodrome certificate issued by the State civil aviation authority." },
+        { "name": "certificate_expiry_date", "label": "Certificate Expiry Date", "datatype": "date", "required": false, "definition": "Date on which the aerodrome certificate lapses unless renewed." },
+        { "name": "aip_effective_date", "label": "AIP Effective Date", "datatype": "date", "required": false, "standard": "ICAO-ANNEX-15", "definition": "AIRAC effective date of the Aeronautical Information Publication entry this record reflects. Aligning valid_from with the AIRAC cycle keeps the MDM and the AIP in step." }
+      ],
+      "quality_rules": [
+        { "id": "AER-001", "severity": "ERROR", "expression": "-90 <= arp_latitude <= 90 and -180 <= arp_longitude <= 180", "definition": "The aerodrome reference point must be a valid WGS-84 coordinate." },
+        { "id": "AER-002", "severity": "ERROR", "expression": "certificate_expiry_date is None or certificate_expiry_date > valid_from", "definition": "An aerodrome may not be published as active with an already-expired certificate." },
+        { "id": "AER-003", "severity": "WARNING", "expression": "magnetic_variation_deg is not None", "definition": "Magnetic variation is needed to validate runway designators against true bearings." }
+      ]
+    },
+
+    {
+      "name": "terminal",
+      "label": "Terminal",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "ACRIS",
+      "definition": "A building in which passengers are processed between the landside and the airside of the aerodrome. The terminal is the top of the passenger-facility hierarchy and the unit at which most capacity is declared.",
+      "natural_key": ["aerodrome", "code"],
+      "attributes": [
+        { "name": "aerodrome", "label": "Aerodrome", "datatype": "ref", "target": "aerodrome", "required": true, "definition": "Aerodrome on which the terminal stands." },
+        { "name": "code", "label": "Terminal Code", "datatype": "string", "length": 6, "required": true, "definition": "Short designator by which the terminal is published to passengers and to airline systems, for example T1." },
+        { "name": "name", "label": "Terminal Name", "datatype": "string", "length": 100, "required": true, "definition": "Full name of the terminal." },
+        { "name": "traffic_capability", "label": "Traffic Capability", "datatype": "code", "required": true, "allowed": ["DOMESTIC", "INTERNATIONAL", "SWING", "ALL"], "definition": "Border-control regimes the terminal is configured to handle. DOMESTIC traffic stays within the State and crosses no border control; INTERNATIONAL traffic crosses one. SWING means the terminal can be reconfigured between regimes within an operating day, which requires segregated circulation to be provable." },
+        { "name": "design_capacity_pax_year", "label": "Design Annual Passenger Capacity", "datatype": "integer", "required": false, "min": 0, "definition": "Annual passenger throughput the terminal was designed to accommodate at the agreed level of service." },
+        { "name": "design_capacity_pax_peak_hour", "label": "Design Peak Hour Passenger Capacity", "datatype": "integer", "required": false, "min": 0, "definition": "Passengers per typical peak hour the terminal was designed to accommodate. The binding constraint in practice, far more than the annual figure." },
+        { "name": "gross_floor_area_m2", "label": "Gross Floor Area", "datatype": "decimal", "required": false, "min": 0, "uom": "MTK", "definition": "Gross internal floor area of the terminal in square metres." },
+        { "name": "opening_date", "label": "Opening Date", "datatype": "date", "required": false, "definition": "Date on which the terminal entered or is planned to enter service." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the terminal is available for use. False during construction or closure while the record is still published." }
+      ],
+      "quality_rules": [
+        { "id": "TRM-001", "severity": "WARNING", "expression": "design_capacity_pax_peak_hour is None or design_capacity_pax_year is None or design_capacity_pax_peak_hour * 2000 <= design_capacity_pax_year * 3", "definition": "Peak hour and annual design capacities should be of a plausible relative magnitude." }
+      ]
+    },
+
+    {
+      "name": "pier",
+      "label": "Pier",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "ACRIS",
+      "definition": "A structure extending from a terminal that provides boarding gates and their associated hold rooms. Also called a concourse. The pier is the level at which segregation between border-control regimes is normally enforced.",
+      "natural_key": ["terminal", "code"],
+      "attributes": [
+        { "name": "terminal", "label": "Terminal", "datatype": "ref", "target": "terminal", "required": true, "definition": "Terminal to which the pier is attached." },
+        { "name": "code", "label": "Pier Code", "datatype": "string", "length": 6, "required": true, "definition": "Designator of the pier, for example A or B." },
+        { "name": "name", "label": "Pier Name", "datatype": "string", "length": 100, "required": false, "definition": "Full name of the pier where one is published." },
+        { "name": "traffic_capability", "label": "Traffic Capability", "datatype": "code", "required": true, "allowed": ["DOMESTIC", "INTERNATIONAL", "SWING", "ALL"], "definition": "Border-control regimes this pier may serve." },
+        { "name": "level_count", "label": "Number of Levels", "datatype": "integer", "required": false, "min": 1, "definition": "Number of occupied building levels. Two or more levels normally implies segregated arriving and departing flows." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the pier is available for use." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "runway",
+      "label": "Runway",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "AIXM-5.1",
+      "definition": "A defined rectangular area on the aerodrome prepared for the landing and take-off of aircraft. Modelled as the physical strip; the two usable directions are held separately because their declared distances and approach aids differ.",
+      "natural_key": ["aerodrome", "designator"],
+      "attributes": [
+        { "name": "aerodrome", "label": "Aerodrome", "datatype": "ref", "target": "aerodrome", "required": true, "definition": "Aerodrome on which the runway lies." },
+        { "name": "designator", "label": "Runway Designator", "datatype": "string", "length": 10, "required": true, "pattern": "^[0-9]{2}[LRC]?/[0-9]{2}[LRC]?$", "standard": "ICAO-ANNEX-14", "definition": "Paired designator of the physical runway combining both directions, for example 09L/27R." },
+        { "name": "length_m", "label": "Runway Length", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "definition": "Physical length of the paved runway in metres. Distinct from the declared distances, which account for displaced thresholds, stopways and clearways." },
+        { "name": "width_m", "label": "Runway Width", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "standard": "ICAO-ANNEX-14", "definition": "Physical width of the paved runway in metres. Annex 14 sets a minimum width per reference code." },
+        { "name": "surface_composition", "label": "Surface Composition", "datatype": "code", "code_list": "surface_composition", "required": true, "definition": "Material of the runway pavement." },
+        { "name": "pcn", "label": "Pavement Classification Number", "datatype": "string", "length": 30, "required": false, "standard": "ICAO-ANNEX-14", "definition": "Full PCN string expressing bearing strength, pavement type, subgrade category, tyre pressure limit and evaluation method, for example 80/F/A/W/T. Compared against an aircraft's ACN to decide whether an operation is permitted." },
+        { "name": "aerodrome_reference_code", "label": "Aerodrome Reference Code", "datatype": "code", "code_list": "aerodrome_reference_code", "required": true, "definition": "Highest Annex 14 reference code the runway is designed to accept." },
+        { "name": "has_rapid_exit_taxiway", "label": "Rapid Exit Taxiway Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when at least one rapid exit taxiway serves the runway, materially raising achievable arrival throughput." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the runway is available for use." }
+      ],
+      "quality_rules": [
+        { "id": "RWY-001", "severity": "ERROR", "expression": "length_m >= 500 and width_m >= 15", "definition": "Runway dimensions below these values are implausible for a commercial aerodrome and indicate a unit or data entry error." },
+        { "id": "RWY-002", "severity": "WARNING", "expression": "pcn is not None", "definition": "Pavement classification is required before an aircraft compatibility assessment can be made." }
+      ]
+    },
+
+    {
+      "name": "runway_direction",
+      "label": "Runway Direction",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "AIXM-5.1",
+      "definition": "One of the two usable directions of a runway, carrying its own threshold, bearing, approach aids and declared distances. Flight planning and performance calculations reference this entity, not the physical runway.",
+      "natural_key": ["runway", "designator"],
+      "attributes": [
+        { "name": "runway", "label": "Runway", "datatype": "ref", "target": "runway", "required": true, "definition": "Physical runway of which this is one direction." },
+        { "name": "designator", "label": "Direction Designator", "datatype": "string", "length": 4, "required": true, "pattern": "^[0-9]{2}[LRC]?$", "standard": "ICAO-ANNEX-14", "definition": "Designator of this direction, being the magnetic bearing rounded to the nearest ten degrees and divided by ten, with L, C or R where parallel runways exist." },
+        { "name": "true_bearing_deg", "label": "True Bearing", "datatype": "decimal", "required": true, "min": 0, "max": 360, "uom": "DD", "definition": "True bearing of the runway centre line in degrees." },
+        { "name": "threshold_latitude", "label": "Threshold Latitude", "datatype": "latitude", "required": false, "min": -90, "max": 90, "definition": "Latitude of the landing threshold in decimal degrees, WGS-84." },
+        { "name": "threshold_longitude", "label": "Threshold Longitude", "datatype": "longitude", "required": false, "min": -180, "max": 180, "definition": "Longitude of the landing threshold in decimal degrees, WGS-84." },
+        { "name": "displaced_threshold_m", "label": "Displaced Threshold", "datatype": "decimal", "required": false, "min": 0, "uom": "MTR", "definition": "Distance in metres by which the landing threshold is displaced from the runway extremity, normally to protect an obstacle-limitation surface." },
+        { "name": "tora_m", "label": "Take-Off Run Available", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "standard": "ICAO-ANNEX-14", "definition": "Length of runway declared available and suitable for the ground run of an aeroplane taking off, in metres." },
+        { "name": "toda_m", "label": "Take-Off Distance Available", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "standard": "ICAO-ANNEX-14", "definition": "Take-off run available plus the length of any clearway, in metres." },
+        { "name": "asda_m", "label": "Accelerate-Stop Distance Available", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "standard": "ICAO-ANNEX-14", "definition": "Take-off run available plus the length of any stopway, in metres." },
+        { "name": "lda_m", "label": "Landing Distance Available", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "standard": "ICAO-ANNEX-14", "definition": "Length of runway declared available and suitable for the ground run of a landing aeroplane, in metres." },
+        { "name": "approach_category", "label": "Precision Approach Category", "datatype": "code", "required": true, "allowed": ["NONE", "NPA", "CAT_I", "CAT_II", "CAT_IIIA", "CAT_IIIB", "CAT_IIIC"], "standard": "ICAO-ANNEX-14", "definition": "Highest category of instrument approach available to this direction, which fixes the minimum visibility and decision height at which the direction remains usable." },
+        { "name": "has_approach_lighting", "label": "Approach Lighting Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when an approach lighting system serves this direction." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the direction is available for use." }
+      ],
+      "quality_rules": [
+        { "id": "RWD-001", "severity": "ERROR", "expression": "toda_m >= tora_m", "definition": "Take-off distance available includes the take-off run available plus any clearway, so it can never be shorter." },
+        { "id": "RWD-002", "severity": "ERROR", "expression": "asda_m >= tora_m", "definition": "Accelerate-stop distance available includes the take-off run available plus any stopway, so it can never be shorter." },
+        { "id": "RWD-003", "severity": "ERROR", "expression": "lda_m <= tora_m", "definition": "Landing distance available cannot exceed the take-off run available on the same direction." },
+        { "id": "RWD-004", "severity": "WARNING", "expression": "abs(((true_bearing_deg / 10.0) - int(designator[:2])) % 36) <= 2 or abs(((true_bearing_deg / 10.0) - int(designator[:2])) % 36) >= 34", "definition": "The direction designator should agree with the bearing to within about twenty degrees once magnetic variation is allowed for. A larger gap usually means the designator was not updated after a magnetic model revision." },
+        { "id": "RWD-005", "severity": "WARNING", "expression": "approach_category == 'NONE' or has_approach_lighting", "definition": "An instrument approach without approach lighting will attract far higher visibility minima." }
+      ]
+    },
+
+    {
+      "name": "taxiway",
+      "label": "Taxiway",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "AIXM-5.1",
+      "definition": "A defined path on the aerodrome established for the taxiing of aircraft, connecting one part of the aerodrome to another. Its width and clearances cap the reference code of aircraft that may route over it.",
+      "natural_key": ["aerodrome", "designator"],
+      "attributes": [
+        { "name": "aerodrome", "label": "Aerodrome", "datatype": "ref", "target": "aerodrome", "required": true, "definition": "Aerodrome on which the taxiway lies." },
+        { "name": "designator", "label": "Taxiway Designator", "datatype": "string", "length": 10, "required": true, "definition": "Designator of the taxiway, for example A or N3." },
+        { "name": "width_m", "label": "Taxiway Width", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "standard": "ICAO-ANNEX-14", "definition": "Width of the taxiway pavement in metres." },
+        { "name": "surface_composition", "label": "Surface Composition", "datatype": "code", "code_list": "surface_composition", "required": true, "definition": "Material of the taxiway pavement." },
+        { "name": "max_code_letter", "label": "Maximum Code Letter", "datatype": "string", "length": 1, "required": true, "pattern": "^[A-F]$", "standard": "ICAO-ANNEX-14", "definition": "Highest Annex 14 code letter the taxiway may accept, given its width and wingtip clearances." },
+        { "name": "is_rapid_exit", "label": "Rapid Exit Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when the taxiway is a rapid exit taxiway designed to let landing aircraft vacate at higher speed." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the taxiway is available for use." }
+      ],
+      "quality_rules": [
+        { "id": "TWY-001", "severity": "ERROR", "expression": "(max_code_letter in ('A','B') and width_m >= 10.5) or (max_code_letter == 'C' and width_m >= 15) or (max_code_letter in ('D','E') and width_m >= 23) or (max_code_letter == 'F' and width_m >= 25)", "definition": "Taxiway width must meet the ICAO Annex 14 minimum for its declared code letter." }
+      ]
+    },
+
+    {
+      "name": "apron",
+      "label": "Apron",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "AIXM-5.1",
+      "definition": "A defined area intended to accommodate aircraft for the loading and unloading of passengers, mail or cargo, and for fuelling, parking or maintenance. Aprons group the aircraft stands.",
+      "natural_key": ["aerodrome", "designator"],
+      "attributes": [
+        { "name": "aerodrome", "label": "Aerodrome", "datatype": "ref", "target": "aerodrome", "required": true, "definition": "Aerodrome on which the apron lies." },
+        { "name": "designator", "label": "Apron Designator", "datatype": "string", "length": 10, "required": true, "definition": "Designator of the apron, for example APRON_NORTH." },
+        { "name": "name", "label": "Apron Name", "datatype": "string", "length": 80, "required": false, "definition": "Published name of the apron." },
+        { "name": "surface_composition", "label": "Surface Composition", "datatype": "code", "code_list": "surface_composition", "required": true, "definition": "Material of the apron pavement." },
+        { "name": "usage", "label": "Apron Usage", "datatype": "code", "required": true, "allowed": ["PASSENGER", "CARGO", "MAINTENANCE", "GENERAL_AVIATION", "REMOTE_PARKING", "DE_ICING", "MIXED"], "definition": "Primary intended use of the apron, which governs which stand types and service vehicles it must support." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the apron is available for use." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "aircraft_stand",
+      "label": "Aircraft Stand",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "AIXM-5.1",
+      "definition": "A designated area on an apron intended to be used for parking a single aircraft. The stand is the scarcest and most contended physical resource an airport masters, and its compatibility attributes drive every allocation decision.",
+      "natural_key": ["apron", "designator"],
+      "attributes": [
+        { "name": "apron", "label": "Apron", "datatype": "ref", "target": "apron", "required": true, "definition": "Apron on which the stand is located." },
+        { "name": "designator", "label": "Stand Designator", "datatype": "string", "length": 10, "required": true, "definition": "Designator of the stand as painted and as used in allocation messages, for example B12." },
+        { "name": "stand_type", "label": "Stand Type", "datatype": "code", "required": true, "allowed": ["CONTACT", "REMOTE"], "definition": "CONTACT where passengers board through a fixed passenger boarding bridge from a pier, REMOTE where passengers are transported to the aircraft. The distinction drives both passenger experience and turnaround duration." },
+        { "name": "max_aerodrome_reference_code", "label": "Maximum Aerodrome Reference Code", "datatype": "code", "code_list": "aerodrome_reference_code", "required": true, "definition": "Highest Annex 14 reference code the stand can accept when used at full size." },
+        { "name": "max_wingspan_m", "label": "Maximum Wingspan", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "definition": "Greatest aircraft wingspan the stand accepts in metres, after allowing for the wingtip clearances required by Annex 14." },
+        { "name": "max_length_m", "label": "Maximum Aircraft Length", "datatype": "decimal", "required": true, "min": 0, "uom": "MTR", "definition": "Greatest aircraft overall length the stand accepts in metres." },
+        { "name": "is_mars", "label": "MARS Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when the stand is part of a Multi Aircraft Ramp System, able to host either one large aircraft or two smaller ones. MARS stands must never be allocated in both modes at once, which is why the sibling relationship is mastered explicitly." },
+        { "name": "mars_sibling_designators", "label": "MARS Sibling Designators", "datatype": "string", "length": 60, "required": false, "definition": "Comma-separated designators of the sub-stands or parent stand that share this stand's physical footprint and are therefore mutually exclusive with it." },
+        { "name": "boarding_bridge_count", "label": "Passenger Boarding Bridge Count", "datatype": "integer", "required": true, "default": 0, "min": 0, "max": 3, "definition": "Number of fixed passenger boarding bridges serving the stand. Two or more permits dual-door boarding and shortens turnaround." },
+        { "name": "has_fixed_electrical_ground_power", "label": "Fixed Electrical Ground Power", "datatype": "boolean", "required": true, "default": false, "definition": "True when 400 Hz fixed electrical ground power is available, removing the need for the auxiliary power unit." },
+        { "name": "has_preconditioned_air", "label": "Preconditioned Air", "datatype": "boolean", "required": true, "default": false, "definition": "True when preconditioned air is supplied to the aircraft on stand." },
+        { "name": "has_fuel_hydrant", "label": "Fuel Hydrant", "datatype": "boolean", "required": true, "default": false, "definition": "True when the stand is served by the underground fuel hydrant system rather than by bowser." },
+        { "name": "requires_pushback", "label": "Pushback Required", "datatype": "boolean", "required": true, "default": true, "definition": "True when an aircraft cannot depart the stand under its own power and a tug must be planned into the turnaround." },
+        { "name": "docking_guidance_system", "label": "Docking Guidance System", "datatype": "code", "required": false, "allowed": ["NONE", "MARSHALLER", "AGNIS", "VDGS", "A_VDGS"], "definition": "Type of visual docking guidance provided to the arriving crew." },
+        { "name": "traffic_capability", "label": "Traffic Capability", "datatype": "code", "required": true, "allowed": ["DOMESTIC", "INTERNATIONAL", "SWING", "ALL"], "definition": "Border-control regimes the stand may serve, determined by the piers and gates it can be paired with." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the stand is available for allocation." }
+      ],
+      "quality_rules": [
+        { "id": "STD-001", "severity": "ERROR", "expression": "stand_type != 'CONTACT' or boarding_bridge_count >= 1", "definition": "A contact stand must have at least one passenger boarding bridge, otherwise it is a remote stand." },
+        { "id": "STD-002", "severity": "ERROR", "expression": "stand_type != 'REMOTE' or boarding_bridge_count == 0", "definition": "A remote stand cannot have a passenger boarding bridge." },
+        { "id": "STD-003", "severity": "ERROR", "expression": "not is_mars or mars_sibling_designators", "definition": "A MARS stand must name the stands it is mutually exclusive with, or the allocation engine cannot prevent a double booking." },
+        { "id": "STD-004", "severity": "WARNING", "expression": "max_wingspan_m <= max_length_m * 1.35", "definition": "A stand accepting a wingspan far greater than its length is unusual and should be confirmed against the stand drawing." },
+        { "id": "STD-005", "severity": "INFO", "expression": "has_fixed_electrical_ground_power and has_preconditioned_air", "definition": "Stands lacking fixed power and preconditioned air force auxiliary power unit running, which carries an emissions and noise penalty." }
+      ]
+    },
+
+    {
+      "name": "boarding_gate",
+      "label": "Boarding Gate",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "ACRIS",
+      "definition": "The controlled point, with its associated hold room, at which passengers are boarded onto a departing flight. Distinct from the aircraft stand: several gates may serve one stand and one gate may serve several stands.",
+      "natural_key": ["pier", "designator"],
+      "attributes": [
+        { "name": "pier", "label": "Pier", "datatype": "ref", "target": "pier", "required": true, "definition": "Pier in which the gate is located." },
+        { "name": "designator", "label": "Gate Designator", "datatype": "string", "length": 10, "required": true, "definition": "Designator of the gate as published to passengers, for example A14." },
+        { "name": "hold_room_capacity_pax", "label": "Hold Room Capacity", "datatype": "integer", "required": false, "min": 0, "definition": "Number of seated and standing passengers the hold room accommodates. Must cover the largest aircraft the paired stands accept." },
+        { "name": "traffic_capability", "label": "Traffic Capability", "datatype": "code", "required": true, "allowed": ["DOMESTIC", "INTERNATIONAL", "SWING", "ALL"], "definition": "Border-control regimes the gate may serve." },
+        { "name": "is_bussing_gate", "label": "Bussing Gate Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when the gate dispatches passengers by bus to a remote stand rather than through a boarding bridge." },
+        { "name": "has_secondary_security_screening", "label": "Secondary Security Screening", "datatype": "boolean", "required": true, "default": false, "definition": "True when the gate is equipped for additional screening required by some destination States." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the gate is available for allocation." }
+      ],
+      "quality_rules": [
+        { "id": "GAT-001", "severity": "WARNING", "expression": "hold_room_capacity_pax is None or hold_room_capacity_pax >= 40", "definition": "A hold room below forty passengers cannot serve any commercial aircraft type and is likely a data error." }
+      ]
+    },
+
+    {
+      "name": "gate_stand_association",
+      "label": "Gate to Stand Association",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "ACRIS",
+      "definition": "The permitted pairing of a boarding gate with an aircraft stand. Resolving this many-to-many relationship explicitly, rather than assuming gate and stand share a number, is what lets the allocation engine reason about swing operations and bussing.",
+      "natural_key": ["boarding_gate", "aircraft_stand"],
+      "attributes": [
+        { "name": "boarding_gate", "label": "Boarding Gate", "datatype": "ref", "target": "boarding_gate", "required": true, "definition": "Gate in the pairing." },
+        { "name": "aircraft_stand", "label": "Aircraft Stand", "datatype": "ref", "target": "aircraft_stand", "required": true, "definition": "Stand in the pairing." },
+        { "name": "is_preferred", "label": "Preferred Pairing", "datatype": "boolean", "required": true, "default": false, "definition": "True when this is the default pairing the allocation engine should choose absent other constraints." },
+        { "name": "walking_time_minutes", "label": "Walking Time", "datatype": "integer", "required": false, "min": 0, "definition": "Typical time in minutes for a passenger to walk from the gate to the aircraft, or to reach the bus. Feeds minimum connect time calculation." },
+        { "name": "restriction_note", "label": "Restriction", "datatype": "text", "required": false, "definition": "Any conditional limitation on using this pairing, for example only when the adjacent stand is unoccupied." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "stand_aircraft_compatibility",
+      "label": "Stand to Aircraft Type Compatibility",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "ICAO-ANNEX-14",
+      "definition": "An explicit ruling that a given aircraft type may or may not use a given stand, together with any condition attached. The dimensional attributes on stand and aircraft type give a first-pass answer; this entity records the airport's authoritative determination, including the exceptions that dimensions alone cannot express.",
+      "natural_key": ["aircraft_stand", "aircraft_type"],
+      "attributes": [
+        { "name": "aircraft_stand", "label": "Aircraft Stand", "datatype": "ref", "target": "aircraft_stand", "required": true, "definition": "Stand to which the ruling applies." },
+        { "name": "aircraft_type", "label": "Aircraft Type", "datatype": "code", "code_list": "aircraft_type", "required": true, "definition": "Aircraft type to which the ruling applies." },
+        { "name": "is_permitted", "label": "Permitted Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the type may use the stand. An explicit false overrides any favourable dimensional comparison." },
+        { "name": "condition", "label": "Condition", "datatype": "code", "required": true, "default": "NONE", "allowed": ["NONE", "ADJACENT_STAND_CLOSED", "TOWED_ENTRY_ONLY", "TOWED_EXIT_ONLY", "DAYLIGHT_ONLY", "MARSHALLER_REQUIRED", "NO_BOARDING_BRIDGE"], "definition": "Operational condition under which the permission holds. Conditions carry a real cost, so they must be visible to the allocation engine rather than buried in a note." },
+        { "name": "condition_note", "label": "Condition Note", "datatype": "text", "required": false, "definition": "Free text elaboration of the condition." }
+      ],
+      "quality_rules": [
+        { "id": "SAC-001", "severity": "ERROR", "expression": "is_permitted or condition == 'NONE'", "definition": "A prohibition cannot carry an operating condition." }
+      ]
+    },
+
+    {
+      "name": "check_in_desk",
+      "label": "Check-In Desk",
+      "entity_class": "master",
+      "change_control": "STEWARDED",
+      "standard": "ACRIS",
+      "definition": "A landside position at which passengers are accepted for a flight and hold baggage is taken. Allocated to airlines in contiguous groups, which is why the group is mastered alongside the individual desk.",
+      "natural_key": ["terminal", "designator"],
+      "attributes": [
+        { "name": "terminal", "label": "Terminal", "datatype": "ref", "target": "terminal", "required": true, "definition": "Terminal in which the desk is located." },
+        { "name": "designator", "label": "Desk Designator", "datatype": "string", "length": 10, "required": true, "definition": "Designator of the desk as published, for example 214." },
+        { "name": "desk_group", "label": "Desk Group", "datatype": "string", "length": 20, "required": false, "definition": "Island or row to which the desk belongs. Desks are allocated by group because airlines require contiguous positions." },
+        { "name": "desk_type", "label": "Desk Type", "datatype": "code", "required": true, "allowed": ["STANDARD", "SELF_SERVICE_BAG_DROP", "OVERSIZE_BAGGAGE", "PREMIUM", "TRANSFER", "TICKETING"], "definition": "Function of the desk, which determines which passengers and baggage it can accept." },
+        { "name": "has_baggage_belt", "label": "Baggage Belt Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the desk is connected to the hold baggage system. A desk without a belt cannot accept hold baggage." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the desk is available for allocation." }
+      ],
+      "quality_rules": [
+        { "id": "CKD-001", "severity": "ERROR", "expression": "desk_type not in ('STANDARD', 'SELF_SERVICE_BAG_DROP', 'OVERSIZE_BAGGAGE') or has_baggage_belt", "definition": "A desk type that accepts hold baggage must be connected to the hold baggage system." }
+      ]
+    },
+
+    {
+      "name": "baggage_reclaim_unit",
+      "label": "Baggage Reclaim Unit",
+      "entity_class": "master",
+      "change_control": "STEWARDED",
+      "standard": "ACRIS",
+      "definition": "The carousel or belt on which arriving hold baggage is presented to passengers. Its presentation length caps how many bags can be displayed at once and therefore how many flights can be delivered concurrently.",
+      "natural_key": ["terminal", "designator"],
+      "attributes": [
+        { "name": "terminal", "label": "Terminal", "datatype": "ref", "target": "terminal", "required": true, "definition": "Terminal in which the reclaim unit is located." },
+        { "name": "designator", "label": "Reclaim Unit Designator", "datatype": "string", "length": 10, "required": true, "definition": "Designator of the reclaim unit as published to passengers, for example 5." },
+        { "name": "unit_type", "label": "Unit Type", "datatype": "code", "required": true, "allowed": ["FLAT_CAROUSEL", "INCLINED_CAROUSEL", "LINEAR_BELT", "OVERSIZE"], "definition": "Physical form of the reclaim unit." },
+        { "name": "presentation_length_m", "label": "Presentation Length", "datatype": "decimal", "required": false, "min": 0, "uom": "MTR", "definition": "Length of belt available to passengers in metres, the figure that actually determines simultaneous bag capacity." },
+        { "name": "traffic_capability", "label": "Traffic Capability", "datatype": "code", "required": true, "allowed": ["DOMESTIC", "INTERNATIONAL", "SWING", "ALL"], "definition": "Border-control regimes the reclaim unit may serve, since customs-controlled baggage must be segregated." },
+        { "name": "handles_oversize", "label": "Oversize Baggage Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when the unit accepts out-of-gauge items such as sports equipment." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the reclaim unit is available for allocation." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "baggage_make_up_unit",
+      "label": "Baggage Make-Up Unit",
+      "entity_class": "master",
+      "change_control": "STEWARDED",
+      "standard": "ACRIS",
+      "definition": "The airside position at which departing hold baggage is sorted and loaded into containers or carts for a flight. Allocated per flight in parallel with the stand, so its count is a hard constraint on peak departures.",
+      "natural_key": ["terminal", "designator"],
+      "attributes": [
+        { "name": "terminal", "label": "Terminal", "datatype": "ref", "target": "terminal", "required": true, "definition": "Terminal whose baggage hall contains the unit." },
+        { "name": "designator", "label": "Make-Up Unit Designator", "datatype": "string", "length": 10, "required": true, "definition": "Designator of the make-up position." },
+        { "name": "unit_type", "label": "Unit Type", "datatype": "code", "required": true, "allowed": ["CAROUSEL", "LATERAL", "CHUTE", "PIER"], "definition": "Physical form of the make-up position, which determines how many carts or containers can be worked at once." },
+        { "name": "container_positions", "label": "Container Positions", "datatype": "integer", "required": false, "min": 0, "definition": "Number of unit load devices or carts that can be positioned simultaneously." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the make-up unit is available for allocation." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "security_checkpoint",
+      "label": "Security Checkpoint",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "ACRIS",
+      "definition": "A controlled location at which persons and cabin baggage are screened before entering a security restricted area. Its declared throughput is the principal determinant of terminal queue times at peak.",
+      "natural_key": ["terminal", "designator"],
+      "attributes": [
+        { "name": "terminal", "label": "Terminal", "datatype": "ref", "target": "terminal", "required": true, "definition": "Terminal in which the checkpoint is located." },
+        { "name": "designator", "label": "Checkpoint Designator", "datatype": "string", "length": 10, "required": true, "definition": "Designator of the checkpoint." },
+        { "name": "checkpoint_type", "label": "Checkpoint Type", "datatype": "code", "required": true, "allowed": ["PASSENGER_STANDARD", "PASSENGER_PRIORITY", "TRANSFER", "STAFF", "CREW"], "definition": "Population the checkpoint serves. Staff and crew checkpoints are subject to different screening rules and cannot absorb passenger demand." },
+        { "name": "lane_count", "label": "Lane Count", "datatype": "integer", "required": true, "min": 1, "definition": "Number of screening lanes at the checkpoint." },
+        { "name": "throughput_pax_per_hour", "label": "Declared Throughput", "datatype": "integer", "required": false, "min": 0, "definition": "Passengers per hour the checkpoint is declared able to process with all lanes open, used in capacity planning." },
+        { "name": "has_ct_scanner", "label": "Computed Tomography Screening", "datatype": "boolean", "required": true, "default": false, "definition": "True when the checkpoint uses computed tomography cabin baggage screening, which removes the liquids and electronics divestment requirement." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the checkpoint is available for use." }
+      ],
+      "quality_rules": [
+        { "id": "SEC-001", "severity": "WARNING", "expression": "throughput_pax_per_hour is None or lane_count == 0 or 100 <= throughput_pax_per_hour / lane_count <= 400", "definition": "Declared throughput per lane outside roughly one hundred to four hundred passengers an hour is implausible and should be re-derived." }
+      ]
+    },
+
+    {
+      "name": "border_control_post",
+      "label": "Border Control Post",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "ICAO-DOC-9303",
+      "definition": "A location at which the State border authority checks travel documents on entry to or exit from the State. Its position fixes which piers may serve which traffic types, so it constrains the whole terminal layout.",
+      "natural_key": ["terminal", "designator"],
+      "attributes": [
+        { "name": "terminal", "label": "Terminal", "datatype": "ref", "target": "terminal", "required": true, "definition": "Terminal in which the post is located." },
+        { "name": "designator", "label": "Post Designator", "datatype": "string", "length": 10, "required": true, "definition": "Designator of the border control post." },
+        { "name": "direction", "label": "Direction", "datatype": "code", "required": true, "allowed": ["ARRIVAL", "DEPARTURE", "BIDIRECTIONAL"], "definition": "Whether the post controls entry, exit, or is reversible between the two." },
+        { "name": "manned_booth_count", "label": "Manned Booth Count", "datatype": "integer", "required": true, "min": 0, "definition": "Number of booths staffed by border officers." },
+        { "name": "egate_count", "label": "Automated Gate Count", "datatype": "integer", "required": true, "default": 0, "min": 0, "definition": "Number of automated border control gates reading machine readable travel documents per ICAO Doc 9303." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the post is available for use." }
+      ],
+      "quality_rules": [
+        { "id": "BCP-001", "severity": "ERROR", "expression": "manned_booth_count + egate_count > 0", "definition": "A border control post must have at least one processing position." }
+      ]
+    },
+
+    {
+      "name": "de_icing_pad",
+      "label": "De-Icing Pad",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "AIXM-5.1",
+      "definition": "A remote area on which aircraft are de-iced and anti-iced, with glycol containment. Remote de-icing preserves holdover time by treating the aircraft close to the runway, so pad count and position are decisive for winter capacity.",
+      "natural_key": ["aerodrome", "designator"],
+      "attributes": [
+        { "name": "aerodrome", "label": "Aerodrome", "datatype": "ref", "target": "aerodrome", "required": true, "definition": "Aerodrome on which the pad is located." },
+        { "name": "designator", "label": "Pad Designator", "datatype": "string", "length": 10, "required": true, "definition": "Designator of the de-icing pad." },
+        { "name": "position_count", "label": "Aircraft Positions", "datatype": "integer", "required": true, "min": 1, "definition": "Number of aircraft that can be treated simultaneously on the pad." },
+        { "name": "max_aerodrome_reference_code", "label": "Maximum Aerodrome Reference Code", "datatype": "code", "code_list": "aerodrome_reference_code", "required": true, "definition": "Largest Annex 14 reference code the pad accepts." },
+        { "name": "has_glycol_recovery", "label": "Glycol Recovery Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when spent de-icing fluid is captured for recovery rather than discharged, which is normally an environmental permit condition." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the pad is available for use." }
+      ],
+      "quality_rules": []
+    },
+
+    {
+      "name": "car_park",
+      "label": "Car Park",
+      "entity_class": "master",
+      "change_control": "STEWARDED",
+      "standard": "ACRIS",
+      "definition": "A landside area for parking road vehicles, whether for passengers, staff or rental operators. Mastered because parking is a principal non-aeronautical revenue stream and must reconcile to the commercial systems.",
+      "natural_key": ["aerodrome", "code"],
+      "attributes": [
+        { "name": "aerodrome", "label": "Aerodrome", "datatype": "ref", "target": "aerodrome", "required": true, "definition": "Aerodrome the car park serves." },
+        { "name": "code", "label": "Car Park Code", "datatype": "string", "length": 10, "required": true, "definition": "Code of the car park as published to customers, for example P1." },
+        { "name": "name", "label": "Car Park Name", "datatype": "string", "length": 80, "required": true, "definition": "Published name of the car park." },
+        { "name": "park_type", "label": "Car Park Type", "datatype": "code", "required": true, "allowed": ["SHORT_STAY", "LONG_STAY", "PREMIUM", "STAFF", "RENTAL", "DROP_OFF", "COACH", "MOTORCYCLE"], "definition": "Customer segment and tariff family the car park serves. MOTORCYCLE is a distinct family because its tariff, space geometry and access route share nothing with car parking." },
+        { "name": "space_count", "label": "Space Count", "datatype": "integer", "required": true, "min": 0, "definition": "Total number of parking spaces." },
+        { "name": "accessible_space_count", "label": "Accessible Space Count", "datatype": "integer", "required": false, "min": 0, "definition": "Number of spaces reserved for persons with reduced mobility." },
+        { "name": "ev_charging_space_count", "label": "Electric Vehicle Charging Spaces", "datatype": "integer", "required": false, "default": 0, "min": 0, "definition": "Number of spaces equipped with electric vehicle charging." },
+        { "name": "walking_time_to_terminal_minutes", "label": "Walking Time to Terminal", "datatype": "integer", "required": false, "min": 0, "definition": "Typical walking time in minutes to the nearest terminal entrance, or zero where a shuttle is required." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the car park is open." }
+      ],
+      "quality_rules": [
+        { "id": "CPK-001", "severity": "ERROR", "expression": "accessible_space_count is None or accessible_space_count <= space_count", "definition": "Accessible spaces are a subset of total spaces." },
+        { "id": "CPK-002", "severity": "WARNING", "expression": "accessible_space_count is None or space_count == 0 or accessible_space_count / space_count >= 0.02", "definition": "Fewer than two percent accessible spaces is likely to fall short of accessibility obligations." }
+      ]
+    },
+
+    {
+      "name": "lounge",
+      "label": "Lounge",
+      "entity_class": "master",
+      "change_control": "STEWARDED",
+      "standard": "ACRIS",
+      "definition": "A seated hospitality area airside, operated by an airline, an alliance or an independent operator, to which access is controlled.",
+      "natural_key": ["pier", "code"],
+      "attributes": [
+        { "name": "pier", "label": "Pier", "datatype": "ref", "target": "pier", "required": true, "definition": "Pier in which the lounge is located." },
+        { "name": "code", "label": "Lounge Code", "datatype": "string", "length": 10, "required": true, "definition": "Code identifying the lounge." },
+        { "name": "name", "label": "Lounge Name", "datatype": "string", "length": 100, "required": true, "definition": "Published name of the lounge." },
+        { "name": "operator_organization", "label": "Operator", "datatype": "ref", "target": "organization", "required": false, "definition": "Organisation that operates the lounge." },
+        { "name": "seating_capacity", "label": "Seating Capacity", "datatype": "integer", "required": false, "min": 0, "definition": "Number of seated positions in the lounge." },
+        { "name": "traffic_capability", "label": "Traffic Capability", "datatype": "code", "required": true, "allowed": ["DOMESTIC", "INTERNATIONAL", "SWING", "ALL"], "definition": "Border-control regimes whose passengers can reach the lounge without crossing a control." },
+        { "name": "is_operational", "label": "Operational Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the lounge is open." }
+      ],
+      "quality_rules": []
+    }
+  ]
+}

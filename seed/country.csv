@@ -1,0 +1,41 @@
+iso_alpha_2,iso_alpha_3,iso_numeric,short_name,official_name,default_currency,is_visa_exempt
+VN,VNM,704,Viet Nam,Socialist Republic of Viet Nam,VND,false
+KR,KOR,410,Korea Republic of,Republic of Korea,KRW,true
+JP,JPN,392,Japan,Japan,JPY,true
+CN,CHN,156,China,People's Republic of China,CNY,false
+HK,HKG,344,Hong Kong,Hong Kong Special Administrative Region of China,HKD,false
+TW,TWN,158,Taiwan Province of China,Taiwan Province of China,TWD,false
+TH,THA,764,Thailand,Kingdom of Thailand,THB,true
+SG,SGP,702,Singapore,Republic of Singapore,SGD,true
+MY,MYS,458,Malaysia,Malaysia,MYR,true
+PH,PHL,608,Philippines,Republic of the Philippines,PHP,true
+ID,IDN,360,Indonesia,Republic of Indonesia,IDR,true
+KH,KHM,116,Cambodia,Kingdom of Cambodia,KHR,true
+LA,LAO,418,Lao People's Democratic Republic,Lao People's Democratic Republic,LAK,true
+MM,MMR,104,Myanmar,Republic of the Union of Myanmar,MMK,true
+BN,BRN,096,Brunei Darussalam,Brunei Darussalam,BND,true
+IN,IND,356,India,Republic of India,INR,false
+AE,ARE,784,United Arab Emirates,United Arab Emirates,AED,false
+QA,QAT,634,Qatar,State of Qatar,QAR,false
+TR,TUR,792,Turkiye,Republic of Turkiye,TRY,false
+RU,RUS,643,Russian Federation,Russian Federation,RUB,true
+GB,GBR,826,United Kingdom,United Kingdom of Great Britain and Northern Ireland,GBP,true
+FR,FRA,250,France,French Republic,EUR,true
+DE,DEU,276,Germany,Federal Republic of Germany,EUR,true
+IT,ITA,380,Italy,Italian Republic,EUR,true
+ES,ESP,724,Spain,Kingdom of Spain,EUR,true
+NL,NLD,528,Netherlands,Kingdom of the Netherlands,EUR,false
+DK,DNK,208,Denmark,Kingdom of Denmark,DKK,true
+SE,SWE,752,Sweden,Kingdom of Sweden,SEK,true
+NO,NOR,578,Norway,Kingdom of Norway,NOK,true
+FI,FIN,246,Finland,Republic of Finland,EUR,true
+BY,BLR,112,Belarus,Republic of Belarus,BYN,true
+US,USA,840,United States of America,United States of America,USD,false
+CA,CAN,124,Canada,Canada,CAD,false
+AU,AUS,036,Australia,Commonwealth of Australia,AUD,false
+NZ,NZL,554,New Zealand,New Zealand,NZD,false
+CH,CHE,756,Switzerland,Swiss Confederation,CHF,false
+ET,ETH,231,Ethiopia,Federal Democratic Republic of Ethiopia,ETB,false
+UZ,UZB,860,Uzbekistan,Republic of Uzbekistan,UZS,false
+KZ,KAZ,398,Kazakhstan,Republic of Kazakhstan,KZT,false
+MN,MNG,496,Mongolia,Mongolia,MNT,false

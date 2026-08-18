@@ -1,0 +1,3 @@
+aerodrome,designator,length_m,width_m,surface_composition,pcn,aerodrome_reference_code,has_rapid_exit_taxiway,is_operational
+VVNB,11L/29R,3200,45,ASPH,58/F/C/W/T,4E,true,true
+VVNB,11R/29L,3800,45,CONC,72/R/B/W/T,4E,true,true

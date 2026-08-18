@@ -1,0 +1,8 @@
+pier,code,name,operator_organization,seating_capacity,traffic_capability,is_operational
+VVNB|T1|A,LG-A1,Lotus Lounge Domestic,VIETNAM_AIRLINES,220,DOMESTIC,true
+VVNB|T1|B,LG-B1,SkyTeam Domestic Lounge,VIETNAM_AIRLINES,180,DOMESTIC,true
+VVNB|T1|B,LG-B2,Noi Bai Business Lounge,NASCO,150,DOMESTIC,true
+VVNB|T2|C,LG-C1,Lotus Lounge International,VIETNAM_AIRLINES,420,INTERNATIONAL,true
+VVNB|T2|C,LG-C2,Song Hong Premium Lounge,SASCO_HAN,260,INTERNATIONAL,true
+VVNB|T2|D,LG-D1,Korean Air Prestige Lounge,KOREAN_AIR,140,INTERNATIONAL,true
+VVNB|T2|D,LG-D2,Noi Bai First Class Lounge,NASCO,120,INTERNATIONAL,true

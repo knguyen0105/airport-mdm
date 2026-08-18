@@ -1,0 +1,5 @@
+terminal,designator,direction,manned_booth_count,egate_count,is_operational
+VVNB|T2,BC-A,ARRIVAL,20,10,true
+VVNB|T2,BC-D,DEPARTURE,18,12,true
+VVNB|T2,BC-C,BIDIRECTIONAL,4,0,true
+VVNB|T2,BC-V,BIDIRECTIONAL,2,0,true

@@ -1,0 +1,26 @@
+section_code,name,description,is_airside,is_safety_critical
+1,Representation administration and supervision,"Liaison with local authorities, supervision of the handling arrangement and administration on behalf of the carrier.",false,false
+2,Passenger services,"Acceptance, processing and boarding of passengers and their cabin baggage.",false,false
+2.1,Passenger services general,Provision of staff and facilities for passenger handling in the terminal.,false,false
+2.2,Passenger departure services,"Check-in, bag drop, boarding gate operation and pre-departure passenger reconciliation.",false,false
+2.3,Passenger arrival services,Arrival hall assistance and baggage delivery enquiries.,false,false
+3,Ramp services,All services delivered to the aircraft while it is on stand.,true,true
+3.1,Baggage handling,Sorting and transport of hold baggage between the terminal and the aircraft.,true,false
+3.2,Marshalling,Guidance of the aircraft to and from the stand.,true,true
+3.3,Parking,Provision and operation of chocks and safety cones on stand.,true,true
+3.5,Loading and unloading,"Loading and unloading of baggage, cargo and mail in accordance with the loading instruction report.",true,true
+3.6,Starting,Provision of air start or ground power for engine start.,true,true
+3.7,Moving of aircraft,Pushback and towing of the aircraft.,true,true
+3.8,Exterior cleaning,Washing of the aircraft exterior.,true,false
+3.9,Interior cleaning,Cleaning of the cabin flight deck and lavatories.,true,false
+3.10,Toilet service,Draining and replenishment of the aircraft toilet system.,true,false
+3.11,Water service,Draining and replenishment of the aircraft potable water system.,true,false
+3.12,Cooling and heating,Provision of preconditioned air to the aircraft on stand.,true,false
+3.13,De-icing and anti-icing,"Removal of frost, ice and snow from the aircraft and application of anti-icing fluid.",true,true
+3.14,Cabin equipment,Provision and replenishment of cabin equipment and inflight entertainment material.,true,false
+3.16,Catering ramp handling,Transport and loading of catering to and from the aircraft.,true,false
+4,Load control and flight operations,"Preparation of the load sheet, weight and balance calculation, and flight operations support.",false,true
+5,Cargo and mail services,Acceptance handling and documentation of cargo and post office mail.,true,false
+6,Support services,"Accommodation, transport and other support provided to the carrier.",false,false
+7,Security,"Passenger and baggage security screening, aircraft security search and access control.",true,true
+8,Aircraft maintenance,Line maintenance and technical handling of the aircraft.,true,true

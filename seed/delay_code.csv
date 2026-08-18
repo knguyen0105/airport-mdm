@@ -1,0 +1,50 @@
+code,name,category,responsible_party
+11,Late check-in acceptance after deadline,AIRLINE,Airline
+12,Late check-in congestion in check-in area,AIRPORT,Airport operator
+13,Check-in error passenger and baggage,AIRLINE,Airline
+15,Boarding discrepancies and paging missing checked-in passenger,AIRLINE,Airline
+16,Commercial publicity or passenger convenience VIP press and ground meals,AIRLINE,Airline
+17,Catering order late or incorrect order given to supplier,AIRLINE,Airline
+18,Baggage processing and sorting,GROUND_HANDLING,Ground handler
+21,Documentation errors or late delivery,AIRLINE,Airline
+22,Late positioning of cargo or mail,GROUND_HANDLING,Ground handler
+23,Late acceptance of cargo or mail,GROUND_HANDLING,Ground handler
+25,Oversales and booking errors,AIRLINE,Airline
+31,Aircraft documentation late or inaccurate,GROUND_HANDLING,Ground handler
+32,Loading and unloading of the aircraft,GROUND_HANDLING,Ground handler
+33,Loading equipment lack of or breakdown,GROUND_HANDLING,Ground handler
+34,Servicing equipment lack of or breakdown,GROUND_HANDLING,Ground handler
+35,Aircraft cleaning,GROUND_HANDLING,Ground handler
+36,Fuelling and defuelling,GROUND_HANDLING,Fuel supplier
+37,Catering late delivery or loading,GROUND_HANDLING,Caterer
+41,Aircraft defects,AIRLINE,Airline
+42,Scheduled maintenance late release,AIRLINE,Airline
+43,Non-scheduled maintenance,AIRLINE,Airline
+51,Damage during flight operations,AIRLINE,Airline
+52,Damage during ground operations,GROUND_HANDLING,Ground handler
+55,Departure control system failure,AIRLINE,Airline
+61,Flight plan errors or late filing,AIRLINE,Airline
+62,Operational requirements fuel or load alteration,AIRLINE,Airline
+63,Late crew boarding or departure procedures,AIRLINE,Airline
+64,Flight deck crew shortage,AIRLINE,Airline
+71,Departure station weather,WEATHER,No party
+72,Destination station weather,WEATHER,No party
+73,En route or alternate weather,WEATHER,No party
+75,De-icing of aircraft,WEATHER,Ground handler
+76,Removal of snow ice water and sand from the airport,AIRPORT,Airport operator
+81,ATFM restriction due to en route demand or capacity,ATFM,Air navigation service provider
+83,ATFM restriction due to a limitation at the destination airport,ATFM,Air navigation service provider
+84,ATFM restriction due to weather at the destination,ATFM,Air navigation service provider
+85,Mandatory security,GOVERNMENT,State authority
+86,Immigration customs and health,GOVERNMENT,State authority
+87,Airport facilities failure or shortage,AIRPORT,Airport operator
+88,Restrictions at the airport of destination,AIRPORT,Destination airport
+89,Restrictions at the airport of departure,AIRPORT,Airport operator
+91,Load connection awaiting load from another flight,REACTIONARY,Airline
+93,Aircraft rotation late arrival of the aircraft from another flight,REACTIONARY,Airline
+94,Cabin crew rotation,REACTIONARY,Airline
+95,Crew rotation,REACTIONARY,Airline
+96,Operations control re-routing or diversion,REACTIONARY,Airline
+97,Industrial action within the operating airline,MISCELLANEOUS,Airline
+98,Industrial action outside the operating airline,MISCELLANEOUS,Third party
+99,Other cause not covered by another code,MISCELLANEOUS,To be determined

@@ -1,0 +1,4 @@
+code,name,description
+ARR,Arrival,"An aircraft movement inbound to this aerodrome, ending on block at an aircraft stand."
+DEP,Departure,"An aircraft movement outbound from this aerodrome, beginning off block at an aircraft stand."
+TRN,Turnaround,"The linked arrival and departure of the same airframe, treated as one operational unit for stand and resource allocation."

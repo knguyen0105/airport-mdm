@@ -1,0 +1,4 @@
+code,name,requires_border_control,requires_customs
+DOMESTIC,Domestic traffic within the State,false,false
+INTERNATIONAL,Traffic to or from another State,true,true
+TRANSIT,Airside transit without entering the State,false,false

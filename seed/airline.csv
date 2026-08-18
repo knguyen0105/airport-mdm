@@ -1,0 +1,50 @@
+icao_designator,iata_designator,name,call_sign,country,accounting_prefix
+HVN,VN,Vietnam Airlines,VIET NAM AIRLINES,VN,738
+VJC,VJ,VietJet Air,VIETJET,VN,978
+BAV,QH,Bamboo Airways,BAMBOO,VN,
+PIC,BL,Pacific Airlines,PACIFIC AIRLINES,VN,
+VAV,VU,Vietravel Airlines,VIETRAVEL,VN,
+VFC,0V,VASCO,VASCO,VN,
+KAL,KE,Korean Air,KOREANAIR,KR,180
+AAR,OZ,Asiana Airlines,ASIANA,KR,988
+JJA,7C,Jeju Air,JEJU AIR,KR,806
+TWB,TW,Tway Air,TEEWAY,KR,
+JNA,LJ,Jin Air,JIN AIR,KR,
+ANA,NH,All Nippon Airways,ALL NIPPON,JP,205
+JAL,JL,Japan Airlines,JAPAN AIR,JP,131
+APJ,MM,Peach Aviation,AIR PEACH,JP,
+CAL,CI,China Airlines,DYNASTY,TW,297
+EVA,BR,EVA Air,EVA,TW,695
+SJX,JX,Starlux Airlines,STARLUX,TW,
+CPA,CX,Cathay Pacific,CATHAY,HK,160
+HKE,UO,HK Express,HONGKONG SHUTTLE,HK,
+CCA,CA,Air China,AIR CHINA,CN,999
+CSN,CZ,China Southern Airlines,CHINA SOUTHERN,CN,784
+CES,MU,China Eastern Airlines,CHINA EASTERN,CN,781
+CQH,9C,Spring Airlines,AIR SPRING,CN,
+THA,TG,Thai Airways International,THAI,TH,217
+AIQ,FD,Thai AirAsia,THAI ASIA,TH,
+SIA,SQ,Singapore Airlines,SINGAPORE,SG,618
+TGW,TR,Scoot,SCOOTER,SG,
+MAS,MH,Malaysia Airlines,MALAYSIAN,MY,232
+AXM,AK,AirAsia,ASIAN EXPRESS,MY,807
+PAL,PR,Philippine Airlines,PHILIPPINE,PH,079
+GIA,GA,Garuda Indonesia,INDONESIA,ID,126
+KHV,K6,Cambodia Angkor Air,ANGKOR AIR,KH,
+LAO,QV,Lao Airlines,LAO,LA,627
+UBA,UB,Myanmar National Airlines,UNIQUE BIRD,MM,
+RBA,BI,Royal Brunei Airlines,BRUNEI,BN,672
+AIC,AI,Air India,AIRINDIA,IN,098
+IGO,6E,IndiGo,IFLY,IN,312
+UAE,EK,Emirates,EMIRATES,AE,176
+QTR,QR,Qatar Airways,QATARI,QA,157
+THY,TK,Turkish Airlines,TURKISH,TR,235
+AFL,SU,Aeroflot,AEROFLOT,RU,555
+AFR,AF,Air France,AIRFRANS,FR,057
+DLH,LH,Lufthansa,LUFTHANSA,DE,220
+ETH,ET,Ethiopian Airlines,ETHIOPIAN,ET,071
+QFA,QF,Qantas,QANTAS,AU,081
+UAL,UA,United Airlines,UNITED,US,016
+UZB,HY,Uzbekistan Airways,UZBEK,UZ,250
+MGL,OM,MIAT Mongolian Airlines,MONGOL AIR,MN,289
+GTI,5Y,Atlas Air,GIANT,US,369

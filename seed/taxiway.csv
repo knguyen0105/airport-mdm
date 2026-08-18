@@ -1,0 +1,13 @@
+aerodrome,designator,width_m,surface_composition,max_code_letter,is_rapid_exit,is_operational
+VVNB,S,23,CONC,E,false,true
+VVNB,S1,23,CONC,E,false,true
+VVNB,S2,23,CONC,E,true,true
+VVNB,S3,23,CONC,E,false,true
+VVNB,S4,23,CONC,E,true,true
+VVNB,S5,23,CONC,E,false,true
+VVNB,N,23,ASPH,E,false,true
+VVNB,N1,23,ASPH,E,false,true
+VVNB,N2,23,ASPH,E,true,true
+VVNB,N3,23,ASPH,E,false,true
+VVNB,P1,18,ASPH,C,false,true
+VVNB,W1,18,ASPH,C,false,true

@@ -1,0 +1,5 @@
+runway,designator,true_bearing_deg,threshold_latitude,threshold_longitude,displaced_threshold_m,tora_m,toda_m,asda_m,lda_m,approach_category,has_approach_lighting,is_operational
+VVNB|11L/29R,11L,112.4,21.2268,105.7930,0,3200,3350,3200,3200,CAT_II,true,true
+VVNB|11L/29R,29R,292.4,21.2156,105.8214,0,3200,3300,3200,3200,CAT_I,true,true
+VVNB|11R/29L,11R,112.4,21.2258,105.7895,0,3800,3950,3800,3800,CAT_I,true,true
+VVNB|11R/29L,29L,292.4,21.2124,105.8232,0,3800,3900,3800,3800,CAT_I,true,true

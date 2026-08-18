@@ -1,0 +1,82 @@
+{
+  "subject_area": "BUSINESS_PARTNER",
+  "entities": [
+    {
+      "name": "organization",
+      "label": "Organization",
+      "entity_class": "master",
+      "change_control": "STEWARDED",
+      "standard": "ACRIS",
+      "definition": "A legal party with which the airport has an operational or commercial relationship. Mastered once and referenced everywhere, so that an airline that is also a handler and a concession tenant is one record with three roles rather than three records.",
+      "natural_key": ["organization_code"],
+      "attributes": [
+        { "name": "organization_code", "label": "Organization Code", "datatype": "string", "length": 20, "required": true, "definition": "Internal stable code for the organisation. Assigned by the MDM because no external register covers every party type the airport deals with." },
+        { "name": "legal_name", "label": "Legal Name", "datatype": "string", "length": 200, "required": true, "definition": "Registered legal name of the entity as it appears on contracts and invoices." },
+        { "name": "trading_name", "label": "Trading Name", "datatype": "string", "length": 200, "required": false, "definition": "Name under which the organisation trades, where it differs from the legal name." },
+        { "name": "organization_roles", "label": "Organization Roles", "datatype": "string", "length": 200, "required": true, "definition": "Comma-separated roles the organisation plays at this aerodrome, drawn from AIRLINE, GROUND_HANDLER, FUEL_SUPPLIER, CARGO_AGENT, CONCESSIONAIRE, AUTHORITY, ANSP, MAINTENANCE, CATERING, SECURITY, AIRPORT_OPERATOR. A party may hold several." },
+        { "name": "airline", "label": "Airline Reference", "datatype": "code", "code_list": "airline", "required": false, "definition": "Airline reference record where the organisation is an aircraft operating agency. Links the commercial party to its ICAO designator." },
+        { "name": "country_of_registration", "label": "Country of Registration", "datatype": "code", "code_list": "country", "required": true, "definition": "Country in which the organisation is legally registered." },
+        { "name": "legal_entity_identifier", "label": "Legal Entity Identifier", "datatype": "string", "length": 20, "required": false, "pattern": "^[A-Z0-9]{18}[0-9]{2}$", "standard": "ISO-17442", "definition": "Twenty-character ISO 17442 Legal Entity Identifier where the party holds one. The only globally unique legal-party identifier, so it is the preferred match key when consolidating supplier records." },
+        { "name": "tax_identifier", "label": "Tax Identifier", "datatype": "string", "length": 30, "required": false, "definition": "VAT or equivalent tax registration number in the country of registration." },
+        { "name": "billing_currency", "label": "Billing Currency", "datatype": "code", "code_list": "currency", "required": false, "definition": "Currency in which the organisation is invoiced." },
+        { "name": "primary_contact_email", "label": "Primary Contact Email", "datatype": "string", "length": 120, "required": false, "pattern": "^[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}$", "definition": "Operational contact mailbox for the organisation." },
+        { "name": "primary_contact_phone", "label": "Primary Contact Phone", "datatype": "string", "length": 30, "required": false, "pattern": "^\\+[0-9][0-9 \\-]{5,}$", "standard": "ITU-E.164", "definition": "Operational contact telephone number in ITU E.164 international form." },
+        { "name": "is_active", "label": "Active Indicator", "datatype": "boolean", "required": true, "default": true, "definition": "True when the organisation currently has a live relationship with the airport." }
+      ],
+      "quality_rules": [
+        { "id": "ORG-001", "severity": "ERROR", "expression": "'AIRLINE' not in organization_roles or airline is not None", "definition": "An organisation acting as an airline must be linked to its airline reference record, otherwise flights cannot be attributed to a billable party." },
+        { "id": "ORG-002", "severity": "WARNING", "expression": "legal_entity_identifier is not None", "definition": "A Legal Entity Identifier materially improves duplicate detection across finance and operations systems." },
+        { "id": "ORG-003", "severity": "WARNING", "expression": "primary_contact_email is not None or primary_contact_phone is not None", "definition": "At least one operational contact route must be held for disruption management." }
+      ]
+    },
+
+    {
+      "name": "airline_operation",
+      "label": "Airline Operation",
+      "entity_class": "master",
+      "change_control": "STEWARDED",
+      "standard": "ACRIS",
+      "definition": "An airline's operating presence at this aerodrome, holding the defaults that drive automatic resource allocation: home terminal, preferred pier, contracted ground handler and check-in area. Separating this from the Airline reference record keeps a global code list clean of local arrangements.",
+      "natural_key": ["aerodrome", "airline"],
+      "attributes": [
+        { "name": "aerodrome", "label": "Aerodrome", "datatype": "ref", "target": "aerodrome", "required": true, "definition": "Aerodrome at which the airline operates." },
+        { "name": "airline", "label": "Airline", "datatype": "code", "code_list": "airline", "required": true, "definition": "Airline whose presence this record describes." },
+        { "name": "organization", "label": "Contracting Organization", "datatype": "ref", "target": "organization", "required": false, "definition": "Legal party that contracts with the airport on behalf of the airline, which may be a group entity rather than the operating carrier." },
+        { "name": "home_terminal", "label": "Home Terminal", "datatype": "ref", "target": "terminal", "required": true, "definition": "Terminal from which the airline ordinarily operates. The default for stand, gate and desk allocation." },
+        { "name": "preferred_pier", "label": "Preferred Pier", "datatype": "ref", "target": "pier", "required": false, "definition": "Pier the airline prefers, honoured by the allocation engine where capacity allows." },
+        { "name": "default_ground_handler", "label": "Default Ground Handler", "datatype": "ref", "target": "organization", "required": false, "definition": "Organisation contracted to provide ramp and passenger handling for the airline at this aerodrome." },
+        { "name": "check_in_desk_group", "label": "Check-In Desk Group", "datatype": "string", "length": 20, "required": false, "definition": "Desk group ordinarily allocated to the airline." },
+        { "name": "alliance", "label": "Alliance", "datatype": "code", "required": false, "allowed": ["NONE", "STAR_ALLIANCE", "ONEWORLD", "SKYTEAM"], "definition": "Global alliance membership, which drives lounge access and preferred adjacency in terminal planning." },
+        { "name": "minimum_connect_time_domestic_minutes", "label": "Minimum Connect Time Domestic", "datatype": "integer", "required": false, "min": 0, "definition": "Shortest connection in minutes the airline will sell between two domestic flights at this aerodrome." },
+        { "name": "minimum_connect_time_international_minutes", "label": "Minimum Connect Time International", "datatype": "integer", "required": false, "min": 0, "definition": "Shortest connection in minutes the airline will sell where a border control is crossed." },
+        { "name": "first_operation_date", "label": "First Operation Date", "datatype": "date", "required": false, "definition": "Date on which the airline first operated, or is scheduled to first operate, at this aerodrome." },
+        { "name": "is_based_carrier", "label": "Based Carrier Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when the airline bases aircraft overnight at the aerodrome, which implies demand for remote parking and maintenance access." }
+      ],
+      "quality_rules": [
+        { "id": "ALO-001", "severity": "WARNING", "expression": "minimum_connect_time_international_minutes is None or minimum_connect_time_domestic_minutes is None or minimum_connect_time_international_minutes >= minimum_connect_time_domestic_minutes", "definition": "An international connection crosses a border control and should not be shorter than the domestic equivalent." }
+      ]
+    },
+
+    {
+      "name": "handling_licence",
+      "label": "Ground Handling Licence",
+      "entity_class": "master",
+      "change_control": "GOVERNED",
+      "standard": "IATA-AHM-810",
+      "definition": "Authorisation for an organisation to supply a specific ground handling service at this aerodrome for a stated period. Access to the airside market is normally limited by law, so the licence set is legally significant, not merely informational.",
+      "natural_key": ["aerodrome", "organization", "handling_service"],
+      "attributes": [
+        { "name": "aerodrome", "label": "Aerodrome", "datatype": "ref", "target": "aerodrome", "required": true, "definition": "Aerodrome at which the licence is valid." },
+        { "name": "organization", "label": "Licensed Organization", "datatype": "ref", "target": "organization", "required": true, "definition": "Organisation holding the licence." },
+        { "name": "handling_service", "label": "Handling Service", "datatype": "code", "code_list": "handling_service", "required": true, "definition": "Service the licence covers, identified by its SGHA Annex A section." },
+        { "name": "licence_reference", "label": "Licence Reference", "datatype": "string", "length": 40, "required": false, "definition": "Reference of the licence document issued by the airport or the regulator." },
+        { "name": "licence_start_date", "label": "Licence Start Date", "datatype": "date", "required": true, "definition": "First date on which the licence permits the service to be supplied." },
+        { "name": "licence_end_date", "label": "Licence End Date", "datatype": "date", "required": true, "definition": "Last date on which the licence permits the service to be supplied." },
+        { "name": "is_self_handling", "label": "Self-Handling Indicator", "datatype": "boolean", "required": true, "default": false, "definition": "True when the licence permits the organisation to handle only its own aircraft, rather than to supply third parties." }
+      ],
+      "quality_rules": [
+        { "id": "LIC-001", "severity": "ERROR", "expression": "licence_end_date > licence_start_date", "definition": "A licence must end after it begins." }
+      ]
+    }
+  ]
+}

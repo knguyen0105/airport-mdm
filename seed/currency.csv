@@ -1,0 +1,36 @@
+iso_code,numeric_code,name,minor_unit
+VND,704,Dong,0
+USD,840,US Dollar,2
+EUR,978,Euro,2
+KRW,410,Won,0
+JPY,392,Yen,0
+CNY,156,Yuan Renminbi,2
+HKD,344,Hong Kong Dollar,2
+TWD,901,New Taiwan Dollar,2
+THB,764,Baht,2
+SGD,702,Singapore Dollar,2
+MYR,458,Malaysian Ringgit,2
+PHP,608,Philippine Peso,2
+IDR,360,Rupiah,2
+KHR,116,Riel,2
+LAK,418,Lao Kip,2
+MMK,104,Kyat,2
+BND,096,Brunei Dollar,2
+INR,356,Indian Rupee,2
+AED,784,UAE Dirham,2
+QAR,634,Qatari Rial,2
+TRY,949,Turkish Lira,2
+RUB,643,Russian Ruble,2
+GBP,826,Pound Sterling,2
+DKK,208,Danish Krone,2
+SEK,752,Swedish Krona,2
+NOK,578,Norwegian Krone,2
+BYN,933,Belarusian Ruble,2
+CAD,124,Canadian Dollar,2
+AUD,036,Australian Dollar,2
+NZD,554,New Zealand Dollar,2
+CHF,756,Swiss Franc,2
+ETB,230,Ethiopian Birr,2
+UZS,860,Uzbekistan Sum,2
+KZT,398,Tenge,2
+MNT,496,Tugrik,2

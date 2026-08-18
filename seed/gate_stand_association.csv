@@ -1,0 +1,33 @@
+boarding_gate,aircraft_stand,is_preferred,walking_time_minutes,restriction_note
+VVNB|T1|A|A1,VVNB|APRON_T1|11,true,3,
+VVNB|T1|A|A2,VVNB|APRON_T1|12,true,3,
+VVNB|T1|A|A3,VVNB|APRON_T1|13,true,3,
+VVNB|T1|A|A4,VVNB|APRON_T1|14,true,3,
+VVNB|T1|A|A5,VVNB|APRON_T1|15,true,4,
+VVNB|T1|B|B1,VVNB|APRON_T1|16,true,3,
+VVNB|T1|B|B2,VVNB|APRON_T1|17,true,3,
+VVNB|T1|B|B3,VVNB|APRON_T1|18,true,3,
+VVNB|T1|B|B4,VVNB|APRON_T1|19,true,4,
+VVNB|T1|B|B5,VVNB|APRON_T1|20,true,4,
+VVNB|T1|E|E1,VVNB|APRON_R|45,true,10,Bussing to remote stand
+VVNB|T1|E|E1,VVNB|APRON_R|46,false,10,Bussing to remote stand
+VVNB|T1|E|E2,VVNB|APRON_R|47,true,10,Bussing to remote stand
+VVNB|T1|E|E3,VVNB|APRON_R|48,true,10,Bussing to remote stand
+VVNB|T2|C|21,VVNB|APRON_T2|21,true,3,
+VVNB|T2|C|22,VVNB|APRON_T2|22,true,3,
+VVNB|T2|C|23,VVNB|APRON_T2|23,true,3,
+VVNB|T2|C|24,VVNB|APRON_T2|24,true,4,
+VVNB|T2|C|25,VVNB|APRON_T2|25,true,4,
+VVNB|T2|C|26,VVNB|APRON_T2|26,true,5,
+VVNB|T2|C|27,VVNB|APRON_T2|27,true,5,
+VVNB|T2|D|28,VVNB|APRON_T2|28,true,5,
+VVNB|T2|D|29,VVNB|APRON_T2|29,true,4,
+VVNB|T2|D|30,VVNB|APRON_T2|30,true,4,
+VVNB|T2|D|31,VVNB|APRON_T2|31,true,6,
+VVNB|T2|D|32,VVNB|APRON_T2|32,true,6,
+VVNB|T2|D|32,VVNB|APRON_T2|32L,false,6,Only when stand 32 is not allocated in full-size mode
+VVNB|T2|D|32,VVNB|APRON_T2|32R,false,6,Only when stand 32 is not allocated in full-size mode
+VVNB|T2|D|33,VVNB|APRON_R|41,true,14,Bussing to remote stand
+VVNB|T2|D|33,VVNB|APRON_R|42,false,14,Bussing to remote stand
+VVNB|T2|D|34,VVNB|APRON_R|43,true,14,Bussing to remote stand
+VVNB|T2|D|34,VVNB|APRON_R|44,false,14,Bussing to remote stand

@@ -1,0 +1,18 @@
+common_code,symbol,name,quantity_kind,si_factor
+MTR,m,metre,LENGTH,1
+KMT,km,kilometre,LENGTH,1000
+FOT,ft,foot,LENGTH,0.3048
+KGM,kg,kilogram,MASS,1
+TNE,t,tonne,MASS,1000
+LBR,lb,pound,MASS,0.45359237
+MTK,m2,square metre,AREA,1
+MTQ,m3,cubic metre,VOLUME,1
+LTR,l,litre,VOLUME,0.001
+HUR,h,hour,TIME,3600
+MIN,min,minute,TIME,60
+SEC,s,second,TIME,1
+KNT,kn,knot,SPEED,0.514444
+DD,deg,degree,ANGLE,0.0174533
+CEL,degC,degree Celsius,TEMPERATURE,
+C62,ea,one,COUNT,1
+KPA,kPa,kilopascal,PRESSURE,1000

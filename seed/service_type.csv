@@ -1,0 +1,19 @@
+code,name,is_scheduled,carries_passengers,carries_cargo
+J,Scheduled passenger normal service,true,true,true
+S,Scheduled passenger shuttle mode,true,true,false
+U,Scheduled passenger service operating as required,true,true,false
+F,Scheduled cargo and mail service,true,false,true
+V,Scheduled cargo and mail in combination with passengers,true,true,true
+M,Scheduled mail only service,true,false,true
+Q,Passenger and cargo in cabin,true,true,true
+G,Additional flight passenger normal service,false,true,true
+B,Additional flight passenger shuttle mode,false,true,false
+A,Additional flight cargo and mail,false,false,true
+C,Charter passenger only,false,true,false
+H,Charter cargo and mail,false,false,true
+O,Charter flight requiring special handling,false,true,true
+P,Non-revenue positioning ferry or delivery flight,false,false,false
+T,Technical test flight,false,false,false
+K,Training flight,false,false,false
+E,Special flight for a State or government purpose,false,true,true
+W,Military flight,false,true,true
