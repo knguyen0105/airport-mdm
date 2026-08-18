@@ -36,6 +36,13 @@ BANNER = """
   its API taken on {captured}. Browsing, sorting, filtering, paging, record tabs
   and search all work. Raising a change request and the as-at date control need
   the live server, so they are disabled here.
+  <br>
+  <strong>Illustrative data.</strong>
+  The baseline is an approximate reconstruction of Noi Bai International Airport at
+  the AIRAC cycle effective 2026-05-14, not an AIP extract. Coordinates, declared
+  distances, stand and gate inventories, capacities and organisation identifiers are
+  approximate; tax identifiers and LEIs are deliberately non-real. Not for
+  operational use.
 </div>
 """
 

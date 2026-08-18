@@ -1,0 +1,67 @@
+# Publishes the read-only console preview to GitHub Pages.
+#
+# preview.html is a generated artifact (and .gitignore'd), so it is built here on
+# every push rather than committed. The quality gate runs first: a model error or
+# an ERROR-level rule failure blocks the deploy instead of publishing a broken
+# console.
+name: Publish console preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a newer push supersede an in-flight deploy, but never cancel one midway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # No third-party dependencies: the runner's stock Python and Node are the
+      # whole toolchain. Pinned so a runner image bump cannot move the version
+      # underneath us.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate the canonical model
+        run: make check
+
+      - name: Load the baseline
+        run: make load
+
+      - name: Data quality gate
+        run: make validate
+
+      - name: Tests
+        run: make test
+
+      - name: Build the single-file console
+        run: |
+          mkdir -p _site
+          PYTHONPATH=src python3 tools/build_preview.py --out _site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
